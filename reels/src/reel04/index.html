@@ -1,0 +1,377 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif;color:#fff}
+.L{position:absolute;inset:0}
+#bgDark{background:radial-gradient(1200px 1300px at 50% 30%,#1a2a4d 0%,#0a1122 45%,#04060b 100%)}
+#bgLight{background:radial-gradient(1200px 1300px at 50% 35%,#ffffff 0%,#eef2f8 50%,#d8dfea 100%);opacity:0}
+#bgBlue{background:radial-gradient(1100px 1300px at 50% 30%,#4a7cff 0%,#1d43c4 45%,#0a1f6e 100%);opacity:0}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.35;mix-blend-mode:screen}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:blur(.6px) saturate(1.1)}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+/* glass */
+.glass{position:absolute;border-radius:40px;overflow:hidden;
+ background:linear-gradient(140deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.03) 100%);
+ backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+ box-shadow:0 40px 90px rgba(0,0,10,.55),inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -20px 40px rgba(120,150,255,.06)}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(150deg,rgba(255,255,255,.7),rgba(255,255,255,.05) 35%,rgba(160,190,255,.35) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.sheen{position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.0) 20%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:skewX(-18deg);pointer-events:none}
+.light .glass{background:linear-gradient(140deg,rgba(255,255,255,.78),rgba(255,255,255,.45));box-shadow:0 40px 80px rgba(30,50,100,.22),inset 0 1.5px 0 #fff,inset 0 0 0 1.5px rgba(255,255,255,.6);color:#0b0f17}
+/* type */
+.kt{position:absolute;left:0;right:0;text-align:center}
+.mk{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em}
+.mk>span{display:inline-block}
+.h1{font-weight:800;font-size:86px;line-height:1.04;letter-spacing:-.035em}
+.h2{font-family:'Instrument Serif',serif;font-style:italic;font-size:110px;line-height:1;letter-spacing:-.01em}
+.chromeT{background:linear-gradient(100deg,#8ea3c4 0%,#ffffff 18%,#c9d6ea 34%,#ffffff 50%,#9fb3d6 66%,#ffffff 82%,#8ea3c4 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.goldT{background:linear-gradient(100deg,#b8862b 0%,#ffe9a8 20%,#e7b955 38%,#fff4cf 52%,#d39a32 70%,#ffe3a0 85%,#b8862b 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.redT{background:linear-gradient(100deg,#ff4b4b,#ff9b9b 40%,#ff3b3b 70%,#ffb0b0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.inkT{color:#0b0f17}
+.tag{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:60px;font-size:24px;font-weight:600;letter-spacing:.18em}
+.label{font-size:21px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;opacity:.65}
+.green{color:#33e07f}
+/* header */
+#hdr{position:absolute;left:60px;right:60px;top:62px;height:76px;display:flex;align-items:center;justify-content:space-between;z-index:50}
+#hdr .brand{display:flex;align-items:center;gap:16px;font-weight:600;letter-spacing:.34em;font-size:24px}
+#hdr .brand img{height:56px;filter:drop-shadow(0 4px 14px rgba(140,170,255,.35))}
+#hdr .chip{position:relative;display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:40px;font-size:19px;font-weight:600;letter-spacing:.14em;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+#hdr .rec{width:12px;height:12px;border-radius:50%;background:#33e07f;box-shadow:0 0 12px #33e07f}
+#hdr .bar{width:110px;height:6px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+#hdr .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fb8ff,#fff);border-radius:6px}
+.light #hdr{color:#0b0f17}.light #hdr .chip{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px rgba(11,15,23,.08)}
+.light #hdr .bar{background:rgba(11,15,23,.12)}.light #hdr .bar i{background:#0b0f17}
+/* captions */
+#cap{position:absolute;left:50px;right:50px;top:1640px;text-align:center;z-index:60;font-weight:700;font-size:60px;line-height:1.3;letter-spacing:-.01em}
+#cap .w{display:inline-block;margin:0 6px;padding:2px 16px;border-radius:16px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+#cap .w.on{background:linear-gradient(180deg,#ffffff,#d5def0);color:#0b0f17;text-shadow:none;box-shadow:0 10px 30px rgba(140,170,255,.35)}
+.light #cap .w{text-shadow:none;color:#0b0f17}
+.light #cap .w.on{background:#0b0f17;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* overlays */
+#leak{position:absolute;inset:-200px;z-index:70;mix-blend-mode:screen;pointer-events:none;opacity:0}
+#vig{position:absolute;inset:0;z-index:71;pointer-events:none;background:radial-gradient(1200px 1500px at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#grain{position:absolute;inset:-100px;z-index:72;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:80}
+#redv{position:absolute;inset:0;z-index:69;opacity:0;background:radial-gradient(900px 1300px at 50% 50%,transparent 40%,rgba(255,30,30,.55) 100%)}
+/* phone */
+.phone{position:absolute;width:640px;height:1060px;border-radius:84px;padding:14px;background:linear-gradient(145deg,#e9edf5,#9aa6bb 40%,#f5f7fb 60%,#7e8aa0);box-shadow:0 60px 120px rgba(20,35,80,.38),0 0 0 2px rgba(255,255,255,.6) inset}
+.phone .bez{width:100%;height:100%;border-radius:72px;background:#05070b;padding:10px}
+.screen{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#efe7dc}
+.island{position:absolute;left:50%;top:14px;width:150px;height:40px;margin-left:-75px;border-radius:30px;background:#000;z-index:9}
+.sbar{height:64px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 44px 8px;font-size:21px;font-weight:600;color:#fff;background:#0f6b5c}
+.chead{height:100px;background:#0f6b5c;display:flex;align-items:center;gap:18px;padding:0 26px;color:#fff}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#1a2540,#0b0f17);display:flex;align-items:center;justify-content:center}
+.chead .nm{font-size:27px;font-weight:600;line-height:1.1;display:flex;gap:8px;align-items:center}
+.chead .st{font-size:19px;opacity:.85}
+.chatwrap{position:absolute;left:0;right:0;top:164px;bottom:96px;overflow:hidden;background:#efe7dc;background-image:radial-gradient(rgba(0,0,0,.045) 2px,transparent 2px);background-size:34px 34px}
+.chat{position:absolute;left:0;right:0;top:0;padding:18px 20px}
+.rowwrap{display:flow-root}
+.msg{position:relative;max-width:82%;padding:16px 22px 30px;border-radius:24px;font-size:26px;line-height:1.3;color:#111;margin-bottom:14px;box-shadow:0 2px 3px rgba(0,0,0,.08)}
+.msg .tm{position:absolute;right:16px;bottom:6px;font-size:16px;color:#667}
+.in{background:#fff;border-top-left-radius:6px}
+.out{background:#d9fdd3;margin-left:auto;border-top-right-radius:6px}
+.qr{display:flex;gap:10px;flex-wrap:wrap;margin:-4px 0 14px}
+.qr span{padding:12px 20px;border-radius:30px;background:#fff;color:#0f6b5c;font-size:23px;font-weight:600;border:2px solid #cfe9e3}
+.qr span.sel{background:#0f6b5c;color:#fff;border-color:#0f6b5c}
+.inbar{position:absolute;left:0;right:0;bottom:0;height:96px;background:#f4f1ec;display:flex;align-items:center;gap:14px;padding:0 20px}
+.inbar .fld{flex:1;height:62px;border-radius:32px;background:#fff;color:#99a;font-size:24px;display:flex;align-items:center;padding:0 24px}
+.inbar .snd{width:62px;height:62px;border-radius:50%;background:#0f6b5c}
+.notif{position:absolute;left:20px;right:20px;top:66px;border-radius:34px;background:rgba(245,246,250,.82);backdrop-filter:blur(20px);box-shadow:0 20px 50px rgba(0,0,0,.25);padding:20px 22px;display:flex;gap:18px;align-items:center;color:#111;z-index:8}
+.ico{width:60px;height:60px;border-radius:16px;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
+.stamp{position:absolute;border:9px solid #ff4545;color:#ff4545;font-weight:800;font-size:104px;letter-spacing:.03em;padding:6px 40px;border-radius:26px;background:rgba(255,40,40,.12);backdrop-filter:blur(8px);box-shadow:0 0 80px rgba(255,50,50,.45),inset 0 0 40px rgba(255,60,60,.3);text-shadow:0 0 30px rgba(255,60,60,.6)}
+.step{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:40px;font-size:22px;font-weight:600;background:rgba(255,255,255,.6);color:rgba(11,15,23,.38);box-shadow:inset 0 0 0 1.5px rgba(11,15,23,.07),0 8px 20px rgba(30,50,100,.08);backdrop-filter:blur(12px)}
+.step.on{background:#0b0f17;color:#fff}
+.step .dot{width:12px;height:12px;border-radius:50%;background:currentColor}
+.step.on .dot{background:#33e07f;box-shadow:0 0 10px #33e07f}
+.lead{position:absolute;left:100px;right:100px;height:120px;display:flex;align-items:center;gap:22px;padding:0 28px;font-size:29px;border-radius:30px}
+.lead .av{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;flex:none}
+.lead .tg{margin-left:auto;padding:10px 18px;border-radius:30px;font-size:21px;font-weight:600;background:rgba(255,255,255,.14);white-space:nowrap}
+</style></head>
+<body>
+<style>
+.roseT{background:linear-gradient(100deg,#b76e79 0%,#ffe3df 20%,#e8a0a8 38%,#fff3f0 52%,#c98590 70%,#ffd6d0 85%,#b76e79 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.nt{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:30px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16);margin-top:14px}
+.nt .ic{width:58px;height:58px;border-radius:16px;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
+.nt .tx{flex:1;font-size:25px;line-height:1.3}
+.nt .tx b{display:block;font-size:20px;opacity:.7;font-weight:600;letter-spacing:.04em}
+.menu{background:#fff;border-radius:16px;overflow:hidden;margin:6px 0 4px}
+.menu div{display:flex;justify-content:space-between;padding:10px 16px;font-size:23px;border-bottom:1px solid #eee}
+.menu div b{color:#b76e79}
+</style>
+<div id="stage">
+  <div id="bgDark" class="L"></div><div id="bgLight" class="L"></div><div id="bgBlue" class="L" style="background:radial-gradient(1100px 1300px at 50% 30%,#6a4c93 0%,#3a2a72 45%,#140f38 100%)"></div>
+  <div class="L" id="blobs">
+    <div class="blob" id="b1" style="width:900px;height:900px;background:#2d5bff"></div>
+    <div class="blob" id="b2" style="width:800px;height:800px;background:#c2408a"></div>
+    <div class="blob" id="b3" style="width:700px;height:700px;background:#1b6fae"></div>
+  </div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <div id="world">
+  <div class="scene" id="s1">
+    <div class="kt" style="top:205px"><span class="tag glass" id="s1tag" style="position:relative;display:inline-flex;border-radius:60px;padding:14px 28px"><span style="width:12px;height:12px;border-radius:50%;background:#f2a6b4;box-shadow:0 0 12px #f2a6b4"></span>WHATSAPP AI · SALONS</span></div>
+    <div class="kt h1" id="s1h1" style="top:300px"></div>
+    <div class="kt h2 roseT" id="s1h2" style="top:398px"></div>
+    <div class="abs" id="scW" style="left:190px;top:540px;width:700px"><img src="scissors.png" id="sc" style="width:100%;filter:drop-shadow(0 50px 60px rgba(0,0,0,.6)) drop-shadow(0 0 60px rgba(240,160,180,.35))"></div>
+    <img src="bubble.png" id="bub1" class="abs" style="left:640px;top:880px;width:270px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5)) drop-shadow(0 0 50px rgba(40,220,110,.45))">
+    <img src="coins.png" id="coins" class="abs" style="left:640px;top:560px;width:380px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55)) hue-rotate(-25deg) saturate(.75) brightness(1.05)">
+    <div class="glass" id="rev" style="left:90px;top:1110px;width:900px;height:290px;padding:36px 46px">
+      <div class="sheen" id="revSh"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="label">Aapki monthly income</div><div class="tag" style="padding:8px 16px;font-size:18px;background:rgba(242,166,180,.18);color:#f7b8c4;letter-spacing:.1em">▲ RECURRING</div></div>
+      <div style="display:flex;align-items:baseline;gap:18px"><div id="revNum" class="roseT" style="font-size:140px;font-weight:800;letter-spacing:-.04em;line-height:1.1">₹0</div><div style="font-size:40px;opacity:.6;font-weight:500">/month</div></div>
+    </div>
+    <div id="chips"></div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="kt h1" id="s2h1" style="top:210px"></div>
+    <div class="kt h2 roseT" id="s2h2" style="top:306px"></div>
+    <div class="glass" id="lock" style="left:120px;top:480px;width:840px;height:960px;padding:40px 40px;border-radius:60px">
+      <div class="sheen" id="lkSh"></div>
+      <div style="text-align:center"><svg id="moon" width="64" height="64" viewBox="0 0 24 24" style="filter:drop-shadow(0 0 14px rgba(240,190,210,.7))"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="#f6dbe3"/></svg>
+      <div class="label" style="margin-top:6px">Tuesday</div><div id="lkT" style="font-size:150px;font-weight:800;letter-spacing:-.05em;line-height:1">11:04</div></div>
+      <div id="nts"></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="kt h1" id="s3h1" style="top:210px"></div>
+    <div class="kt h2 redT" id="s3h2" style="top:306px"></div>
+    <div class="glass" id="morn" style="left:120px;top:480px;width:840px;height:430px;padding:36px 40px">
+      <div style="display:flex;align-items:center;gap:20px"><svg width="72" height="72" viewBox="0 0 24 24" style="filter:drop-shadow(0 0 16px rgba(255,200,80,.8))"><circle cx="12" cy="12" r="5" fill="#ffcf5a"/><g stroke="#ffcf5a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg><div id="mT" style="font-size:78px;font-weight:800;letter-spacing:-.03em">11:04 PM</div><div class="tag" style="margin-left:auto;background:rgba(255,255,255,.12);font-size:20px;padding:10px 18px;letter-spacing:.1em" id="mD">TONIGHT</div></div>
+      <div class="msg in" style="margin-top:30px;font-size:29px;max-width:88%">Hair spa ka price kya hai?<span class="tm">11:04 PM ✓✓</span></div>
+      <div id="noRep" class="tag" style="background:rgba(255,80,80,.18);color:#ff8a8a;font-size:22px;padding:10px 20px;letter-spacing:.08em;box-shadow:inset 0 0 0 1.5px rgba(255,100,100,.35)">✕ NO REPLY · 10 GHANTE</div>
+    </div>
+    <div class="glass" id="comp" style="left:120px;top:960px;width:840px;height:300px;padding:34px 40px;background:rgba(255,60,90,.14)">
+      <div class="label" style="color:#ffb6c4;opacity:.9">Customer ne kahin aur book kiya</div>
+      <div style="display:flex;align-items:center;gap:22px;margin-top:20px"><div style="width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800">✂</div>
+      <div><div style="font-size:36px;font-weight:700">Another salon · Hair spa</div><div style="font-size:24px;opacity:.7">Booked at 8:15 AM · ₹1,200</div></div><div id="lost" class="redT" style="margin-left:auto;font-size:64px;font-weight:800">−₹1,200</div></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="kt h1 inkT" id="s4h1" style="top:190px;font-size:64px"></div>
+    <div class="kt h2 inkT" id="s4h2" style="top:262px;font-size:100px"></div>
+    <div id="steps" class="abs" style="left:0;right:0;top:400px;display:flex;justify-content:center;gap:10px"></div>
+    <div class="abs" id="phoneW" style="left:220px;top:488px;width:640px;height:1060px;perspective:1800px">
+    <div class="phone" id="phone" style="left:0;top:0;background:linear-gradient(145deg,#f6d8d2,#c9928f 40%,#fbe7e2 60%,#a8706e)"><div class="bez"><div class="screen">
+        <div class="island"></div>
+        <div class="sbar"><span>11:04</span><span>5G ▮▮▮</span></div>
+        <div class="chead"><div class="avatar"><img src="logo_mark.png" style="height:42px"></div><div><div class="nm">Luxe Salon <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#33e07f"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><div class="st">AI Assistant · online</div></div></div>
+        <div class="chatwrap"><div class="chat" id="chat"></div></div>
+        <div class="inbar"><div class="fld">Message</div><div class="snd"></div></div>
+    </div></div></div>
+    </div>
+    <div class="abs" id="fastW" style="left:0;right:0;top:1170px;text-align:center;z-index:6">
+      <div class="glass" style="position:relative;display:inline-flex;align-items:center;gap:22px;padding:22px 40px 22px 26px;border-radius:70px;background:rgba(11,15,23,.86);color:#fff">
+        <div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#5df59a,#14a84a);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(30,200,100,.5);font-weight:800;font-size:30px">₹</div>
+        <div style="text-align:left"><div style="font-size:22px;letter-spacing:.2em;opacity:.7;font-weight:600">UPI ADVANCE PAID</div><div style="font-size:60px;font-weight:800;letter-spacing:-.02em;line-height:1">₹200 <span style="color:#33e07f">✓</span></div></div>
+      </div>
+    </div>
+    <div id="tap" class="abs" style="width:90px;height:90px;border-radius:50%;border:5px solid rgba(15,107,92,.8);opacity:0;z-index:7"></div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="kt h1" id="s5h1" style="top:210px"></div>
+    <div class="kt h2 roseT" id="s5h2" style="top:306px"></div>
+    <img src="scissors.png" id="sc2" class="abs" style="left:700px;top:560px;width:300px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))">
+    <div class="abs" id="wkW" style="left:0;right:0;top:1030px;text-align:center"><span class="glass" style="position:relative;display:inline-flex;align-items:center;gap:16px;padding:14px 30px;border-radius:60px;font-size:28px;font-weight:700;letter-spacing:.12em"><span>WEEK</span><span id="wk" style="min-width:40px">1</span><span style="opacity:.6;font-weight:600">· LAST VISIT +<span id="wkd">7</span> DIN</span></span></div>
+    <div class="glass" id="recall" style="left:100px;top:1125px;width:880px;height:300px;padding:30px 34px">
+      <div class="sheen" id="rcSh"></div>
+      <div style="display:flex;gap:18px;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#0b0f17;display:flex;align-items:center;justify-content:center;flex:none"><img src="logo_mark.png" style="height:40px"></div><div><div style="font-size:26px;font-weight:700">Luxe Salon</div><div style="font-size:19px;opacity:.65">WhatsApp · just now</div></div><div class="tag" id="bookedTag" style="margin-left:auto;background:#1fc463;color:#fff;font-size:20px;padding:10px 18px;letter-spacing:.08em;box-shadow:0 8px 20px rgba(30,200,100,.45)">✓ REBOOKED · SAT 5 PM</div></div>
+      <div style="margin-top:22px;font-size:32px;line-height:1.4;font-weight:500">Hi Neha! Next haircut ka time ho gaya? Saturday 5 PM ka slot free hai — book kar dein?</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s6">
+    <img src="logo_full.png" id="bigLogo" class="abs" style="left:330px;top:300px;width:420px">
+    <div class="abs" id="followW" style="left:0;right:0;top:760px;text-align:center"><div id="follow" class="glass" style="position:relative;display:inline-flex;justify-content:center;align-items:center;gap:12px;width:330px;height:96px;border-radius:60px;font-size:36px;font-weight:700">Follow</div></div>
+    <div class="glass" id="cbox" style="left:110px;top:910px;width:860px;height:132px;border-radius:70px;display:flex;align-items:center;padding:0 22px 0 42px;gap:20px">
+      <div style="font-size:38px;font-weight:600;flex:1;white-space:nowrap" id="ctype"></div>
+      <div id="csend" style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#f2a6b4,#c96a82);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(220,110,140,.6)"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5Z" fill="#fff"/></svg></div>
+    </div>
+    <div class="kt" id="kwLab" style="top:1100px;font-size:28px;letter-spacing:.34em;font-weight:600;opacity:.75">COMMENT KARO</div>
+    <div class="kt" id="kw" style="top:1150px"><span class="glass" style="position:relative;display:inline-block;padding:22px 70px;border-radius:44px;background:linear-gradient(180deg,#fff7f5,#f3d3d4);box-shadow:0 0 140px rgba(240,150,175,.55),0 30px 60px rgba(0,0,0,.5)"><span class="sheen" id="kwSh" style="background:linear-gradient(100deg,transparent,rgba(255,255,255,.95) 50%,transparent)"></span><span style="position:relative;font-size:124px;font-weight:800;letter-spacing:.01em;color:#0b0f17">SALON</span></span></div>
+    <div class="kt h2 roseT" id="road" style="top:1375px;font-size:80px"></div>
+    <div class="kt" id="tagl" style="top:1838px;font-size:22px;letter-spacing:.2em;opacity:.55;font-weight:500">ADS BRING THE LEAD IN. OUR AI CLOSES IT.</div>
+  </div>
+  </div>
+
+  <div id="hdr">
+    <div class="brand"><img src="logo_mark.png"><span>ACROSSADS</span></div>
+    <div class="chip"><span class="rec" style="background:#f2a6b4;box-shadow:0 0 12px #f2a6b4"></span><span>REEL 04 · SALON</span><div class="bar"><i id="prog" style="background:linear-gradient(90deg,#f2a6b4,#fff)"></i></div></div>
+  </div>
+  <div id="cap"></div>
+  <div id="redv"></div>
+  <div id="leak"></div>
+  <div id="vig"></div>
+  <canvas id="grain" width="640" height="1140" style="width:1280px;height:2120px"></canvas>
+  <div id="flash"></div>
+</div>
+<script src="words.js"></script>
+<script type="module">
+import './gl.js';
+const D=0.18, DUR=35.5;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eo5=x=>1-Math.pow(1-x,5);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function st(el,o){if(typeof el==='string')el=$(el);for(const k in o)el.style[k]=o[k];}
+function pop(el,t,a,d=.5,dy=50){const x=P(t,a,d);st(el,{opacity:clamp(x*2.5),transform:`translateY(${(1-eo(x))*dy}px) scale(${lerp(.6,1,back(x))})`,filter:`blur(${(1-clamp(x*2))*12}px)`});return x;}
+function rise(el,t,a,d=.6,dy=80){const x=eo5(P(t,a,d));st(el,{opacity:x,transform:`translateY(${(1-x)*dy}px) scale(${lerp(.94,1,x)})`,filter:`blur(${(1-x)*14}px)`});return x;}
+function sheen(el,t,a,d=1.1){if(!el)return;const x=eio(P(t,a,d));el.style.left=lerp(-60,140,x)+'%';}
+function kt(el,html){el.innerHTML=html.split('|').map(g=>g.split(' ').map(w=>`<span class="mk"><span>${w}</span></span>`).join(' ')).join('<br>');}
+function ktA(el,t,a,step=.06,d=.55){el.querySelectorAll('.mk>span').forEach((w,i)=>{const x=eo5(P(t,a+i*step,d));w.style.transform=`translateY(${(1-x)*115}%) rotate(${(1-x)*6}deg)`;});}
+function shine(el,t,sp=.25){el.style.backgroundPosition=`${(t*sp*100)%220}% 0`;}
+function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function fmtINR(n){n=Math.round(n);const s=String(n);if(s.length<=3)return s;let l=s.slice(-3),r=s.slice(0,-3);r=r.replace(/\B(?=(\d{2})+(?!\d))/g,',');return r+','+l;}
+
+kt($('s1h1'),'Salons ko becho');
+kt($('s1h2'),'₹20K–35K har mahine');
+kt($('s2h1'),'Raat 11 baje…');
+kt($('s2h2'),'enquiries aati hain.');
+kt($('s3h1'),'Subah tak no reply.');
+kt($('s3h2'),'Customer gaya.');
+kt($('s4h1'),'Ye WhatsApp agent');
+kt($('s4h2'),'24×7 booking.');
+kt($('s5h1'),'Teen hafte baad');
+kt($('s5h2'),'auto-rebook.');
+kt($('road'),'full roadmap DM mein');
+
+const CH=[['Salon 1','+₹10K',3.0],['Salon 2','+₹10K',3.5],['Salon 3','+₹10K',4.4],['Salon 4','+₹5K',5.4]];
+CH.forEach(([n,v],i)=>{const d=document.createElement('div');d.className='glass';d.id='ch'+i;d.style.cssText=`left:${i%2?560:110}px;top:${i<2?1425:1532}px;width:410px;height:96px;border-radius:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:28px;font-weight:600;opacity:0`;d.innerHTML=`<span style="display:flex;gap:14px;align-items:center"><span style="font-size:28px;color:#f2a6b4">✂</span>${n}</span><span style="font-weight:800;color:#f7b8c4">${v}</span>`;$('chips').appendChild(d);});
+const NT=[['Riya','Hair spa ka price kya hai?','11:04 PM',8.35],['Pooja','Keratin kitne ka hai?','11:12 PM',8.75],['Aman','Kal 6 baje slot milega?','11:31 PM',9.15],['Sneha','Bridal makeup ka package?','11:47 PM',9.55]];
+NT.forEach(([n,m,tm],i)=>{const d=document.createElement('div');d.className='nt';d.id='nt'+i;d.innerHTML=`<div class="ic"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5Z" fill="#fff"/></svg></div><div class="tx"><b>${n} · WhatsApp</b>${m}</div><div style="font-size:19px;opacity:.6">${tm}</div>`;$('nts').appendChild(d);});
+
+const STP=[['Menu',17.2],['Free slots',18.56],['Booked',19.92],['UPI advance',21.52],['Rebook',24.08]];
+STP.forEach(([n],i)=>{const d=document.createElement('div');d.className='step';d.id='sp'+i;d.innerHTML=`<span class="dot"></span>${n}`;$('steps').appendChild(d);});
+const CHAT=[
+ [`<div class="msg out">Hair spa ka price kya hai?<span class="tm">11:04 PM ✓✓</span></div>`,15.55],
+ [`<div class="msg in" style="padding:14px 14px 30px"><div style="font-weight:800;font-size:25px;margin:2px 6px 6px">Luxe Salon · Service menu</div><div class="menu"><div>Hair spa<b>₹1,200</b></div><div>Haircut + styling<b>₹499</b></div><div>Keratin<b>₹4,500</b></div><div style="border:0">Facial glow<b>₹1,500</b></div></div><span class="tm">11:04 PM</span></div>`,16.45],
+ [`<div class="msg in">Free slots kal ke liye:<span class="tm">11:04 PM</span></div>`,18.56],
+ [`<div class="qr"><span>11 AM</span><span id="sl1">2:30 PM</span><span>6 PM</span></div>`,18.8],
+ [`<div class="msg in" style="border:3px solid #25D366"><div style="font-weight:800;color:#0f8f6a;font-size:26px">✓ Appointment booked</div>Hair spa · Kal 2:30 PM<span class="tm">11:05 PM</span></div>`,19.92],
+ [`<div class="msg in">Slot confirm karne ke liye ₹200 advance:<a class="wbtn" id="upi" style="display:block;text-align:center;margin-top:10px;padding:14px;border-radius:14px;background:#fff;color:#0f6b5c;font-weight:700;font-size:24px;border:2px solid #cfe9e3">Pay ₹200 via UPI</a><span class="tm">11:05 PM</span></div>`,21.5],
+];
+CHAT.forEach((c,i)=>{const w=document.createElement('div');w.className='rowwrap';w.id='cm'+i;w.innerHTML=c[0];$('chat').appendChild(w);});
+
+const CHUNKS=[];{let cur=[];WORDS.forEach((w,i)=>{cur.push(w);const nx=WORDS[i+1];if(/[.,:?]$/.test(w[0])||cur.length>=3||(nx&&nx[1]-w[2]>.3)||!nx){CHUNKS.push(cur);cur=[];}});}
+const EMPH=/^(20|35|hazaar|salons|raat|Hair|spa|price|Subah|reply|WhatsApp|menu|slots|appointment|UPI|advance|Teen|hafte|haircut|rebook|SALON|Acrossads|roadmap)$/i;
+function captions(T,theme){let ci=-1;for(let i=0;i<CHUNKS.length;i++)if(T>=CHUNKS[i][0][1]-.06)ci=i;const cap=$('cap');if(ci<0){cap.innerHTML='';return}
+ const ch=CHUNKS[ci];const light=theme==='light';
+ cap.innerHTML=ch.map(w=>{const sp=T>=w[1]-.03,cur=sp&&T<w[2]+.1;const c=w[0].replace(/[.,:]$/,'');const em=EMPH.test(c.replace('?',''));
+  const k=P(T,w[1]-.03,.16);let s=`transform:translateY(${(1-eo(k))*18}px) scale(${cur?lerp(.82,1.06,back(k)):1});`;
+  if(!sp)s+='opacity:0;';else if(!cur&&em)s+=light?'color:#b7566a;':'color:#f7b8c4;';
+  return `<span class="w${cur?' on':''}" style="${s}">${c}</span>`}).join('');}
+
+const gc=$('grain'),gx=gc.getContext('2d');const gImg=gx.createImageData(640,1140);
+function grain(seed){const r=rnd(seed);const d=gImg.data;for(let i=0;i<d.length;i+=4){const v=r()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}gx.putImageData(gImg,0,0);}
+
+const SC=[['s1',0,7.3],['s2',7.3,11.74],['s3',11.74,15.32],['s4',15.32,24.06],['s5',24.06,29.0],['s6',29.0,99]];
+const CUTS=[7.3,11.74,15.32,24.06,29.0];
+const DROP=15.32+D;
+function beatPulse(t){if(t>DROP-1&&t<DROP)return 0;const b=Math.floor(t/.5)*.5;const k=Math.round(b/.5);const strong=(k%2===0)?1:.45;const bar=(k%4===0)?1.4:1;return strong*bar*Math.exp(-(t-b)*9);}
+function shakeAt(T){let a=0;[[6.75,.5,22],[13.84,.6,28],[15.32,.45,20]].forEach(([t0,d,amp])=>{const x=P(T,t0,d);if(x>0&&x<1)a+=amp*(1-x)*(1-x);});return [Math.sin(T*93)*a,Math.cos(T*71)*a];}
+
+function render(t){
+ const T=t-D;
+ grain(Math.floor(t*30)+1);
+ const lA=P(T,15.22,.2),lB=P(T,23.96,.2),bA=P(T,23.96,.2),bB=P(T,28.9,.2);
+ const lo=Math.min(lA,1-lB),bo=Math.min(bA,1-bB);
+ $('bgLight').style.opacity=lo;$('bgBlue').style.opacity=bo;
+ const theme=lo>.5?'light':(bo>.5?'blue':'dark');$('stage').className=theme==='light'?'light':'';
+ $('vig').style.opacity=1-lo*.85;
+ const red=(T>11.74&&T<15.32)?1:0;
+ st('b1',{left:(80+Math.sin(t*.3)*120)+'px',top:(-150+Math.cos(t*.25)*80)+'px',background:theme==='light'?'#f6cfd6':'#3b4fd8',opacity:theme==='light'?.45:.45});
+ st('b2',{left:(380+Math.cos(t*.22)*160)+'px',top:(1150+Math.sin(t*.28)*120)+'px',background:red?'#ff2a4a':(theme==='light'?'#e3d4ff':'#c2408a'),opacity:theme==='light'?.4:.38});
+ st('b3',{left:(-200+Math.sin(t*.35+2)*100)+'px',top:(700+Math.cos(t*.3)*160)+'px',opacity:theme==='light'?.2:.22});
+ $('prog').style.width=(clamp(t/DUR)*100)+'%';
+ let whip=0;CUTS.forEach(c=>{const d=T-c;if(d>-.18&&d<.32){whip=Math.max(whip,d<0?eo((d+.18)/.18):1-eo(d/.32));}});
+ const pulse=beatPulse(t)*(T<33.6?1:0)+(T>14.4&&T<15.32?eio(P(T,14.4,.92))*.6:0);
+ const sh=shakeAt(T);
+ const zoomBuild=(T>14.7&&T<15.32)?eio(P(T,14.7,.62))*.1:0;
+ st('world',{transform:`translate(${sh[0]}px,${sh[1]}px) scale(${1+pulse*.012+whip*.06+zoomBuild})`,filter:whip>.02?`blur(${whip*10}px) drop-shadow(${whip*14}px 0 0 rgba(255,0,120,.35)) drop-shadow(${-whip*14}px 0 0 rgba(0,170,255,.35))`:'none'});
+ let lk=0;CUTS.forEach(c=>{const d=T-c;if(d>-.25&&d<.7)lk=Math.max(lk,d<0?(d+.25)/.25:1-d/.7);});
+ const lkx=(T*180)%1400-200;
+ st('leak',{opacity:lk*.85,background:`radial-gradient(700px 900px at ${lkx}px 30%,rgba(255,150,180,.75),transparent 70%),radial-gradient(800px 800px at ${1200-lkx}px 75%,rgba(120,120,255,.7),transparent 70%)`});
+ let fl=0;[[6.75,.35,.35],[15.32,.5,.9],[13.84,.25,.22],[31.2,.4,.25]].forEach(([a,d,m])=>{const x=P(T,a,d);if(x>0&&x<1)fl=Math.max(fl,(1-x)*m);});$('flash').style.opacity=fl;
+ const rv=P(T,13.84,1.0);$('redv').style.opacity=T>13.84&&T<14.9?(1-rv)*.8+.15*Math.sin(T*20)**2:0;
+ SC.forEach(([id,a,b])=>{$(id).style.display=(T>=a-.01&&T<b+.02)?'block':'none';});
+
+ if(T<7.4){rise($('s1tag').parentElement,T,0,.5,30);
+  ktA($('s1h1'),T,0.95,.09);ktA($('s1h2'),T,2.4,.1);shine($('s1h2'),T);
+  const pw=eo5(P(T,0.02,.9));const mv=eio(P(T,2.4,.7));
+  st('scW',{left:lerp(190,20,mv)+'px',top:lerp(lerp(900,540,pw),560,mv)+'px',width:lerp(700,560,mv)+'px',opacity:clamp(pw*1.5),transform:`scale(${1+pulse*.015}) rotate(${Math.sin(T*1.2)*6}deg) translateY(${Math.sin(T*1.6)*12}px)`});
+  pop($('bub1'),T,0.6,.6,40);const bm=eio(P(T,2.4,.7));
+  $('bub1').style.left=lerp(640,380,bm)+'px';$('bub1').style.top=lerp(880,870,bm)+'px';$('bub1').style.width=lerp(270,180,bm)+'px';
+  $('bub1').style.transform+=` rotate(${Math.sin(T*2)*5}deg) translateY(${Math.sin(T*2.4)*12}px)`;
+  pop($('coins'),T,2.6,.7,80);$('coins').style.transform+=` translateY(${Math.sin(T*1.8)*12}px) rotate(${Math.sin(T*1.2)*3}deg) scale(${1+(T>6.75?.08*Math.exp(-(T-6.75)*5):0)})`;
+  rise($('rev'),T,2.8,.6,90);sheen($('revSh'),T,4.4,1);
+  let v=0;if(T<4.8)v=lerp(0,20000,eo(P(T,3.0,1.7)));else if(T<5.16)v=20000;else v=lerp(20000,35000,eo(P(T,5.16,.6)));
+  $('revNum').textContent='₹'+fmtINR(v);shine($('revNum'),T,.4);
+  $('revNum').style.transform=`scale(${1+(T>6.75?.1*Math.exp(-(T-6.75)*6):0)})`;$('revNum').style.transformOrigin='left center';
+  CH.forEach(([n,vv,a],i)=>pop($('ch'+i),T,a,.45,30));
+ }
+ if(T>7.2&&T<11.9){ktA($('s2h1'),T,7.4,.08);ktA($('s2h2'),T,8.3,.08);shine($('s2h2'),T);
+  rise($('lock'),T,7.35,.6,90);sheen($('lkSh'),T,7.9,1.2);
+  const m=Math.floor(lerp(4,47,eio(P(T,8.3,1.5))));$('lkT').textContent=`11:${String(m).padStart(2,'0')}`;
+  NT.forEach(([n,mm,tm,a],i)=>{const el=$('nt'+i);const x=P(T,a,.45);el.style.opacity=clamp(x*2.5);el.style.transform=`translateY(${(1-eo5(x))*-60}px) scale(${lerp(.9,1,back(x))})`;
+   if(i===0)el.style.boxShadow=T>10.16?`inset 0 0 0 2.5px rgba(242,166,180,${.5+.4*Math.sin(T*6)}),0 0 40px rgba(242,166,180,.3)`:'inset 0 0 0 1.5px rgba(255,255,255,.16)';});
+ }
+ if(T>11.6&&T<15.5){ktA($('s3h1'),T,11.8,.07);ktA($('s3h2'),T,13.5,.09);shine($('s3h2'),T,.5);
+  rise($('morn'),T,11.8,.6,80);
+  const ff=P(T,11.9,.9);const mins=lerp(23*60+4,24*60+9*60+4,eio(ff));const hh=Math.floor(mins/60)%24,mm=Math.floor(mins%60);
+  $('mT').textContent=`${((hh+11)%12)+1}:${String(mm).padStart(2,'0')} ${hh>=12?'PM':'AM'}`;$('mD').textContent=ff>.6?'NEXT MORNING':'TONIGHT';
+  pop($('noRep'),T,12.75,.45,20);
+  rise($('comp'),T,13.6,.55,90);pop($('lost'),T,14.2,.45,20);
+ }
+ if(T>15.1&&T<24.2){ktA($('s4h1'),T,15.4,.07);ktA($('s4h2'),T,15.8,.08);
+  const ph=eo5(P(T,15.32,.8));
+  st('phoneW',{opacity:ph,transform:`translateY(${(1-ph)*260}px) scale(${lerp(.85,1,ph)*(1+pulse*.008)})`});
+  st('phone',{transform:`rotateY(${lerp(24,5,ph)+Math.sin(T*.8)*3}deg) rotateX(${lerp(14,3,ph)}deg) translateY(${Math.sin(T*1.2)*8}px)`});
+  STP.forEach(([n,a],i)=>{const el=$('sp'+i);el.className='step'+(T>=a?' on':'');const x=P(T,15.6+i*.06,.45);el.style.opacity=eo(x);el.style.transform=`translateY(${(1-eo(x))*24}px) scale(${T>=a?lerp(1.2,1,eo(P(T,a,.35))):1})`;});
+  const fx=pop($('fastW'),T,22.2,.55,40);const fo=P(T,23.7,.3);$('fastW').style.opacity=Math.min(clamp(fx*2.5),1-fo);
+  let y=0;const VIEW=1060-28-20-164-96-36;
+  CHAT.forEach((c,i)=>{const el=$('cm'+i);const vis=T>=c[1];el.style.display=vis?'block':'none';
+   if(vis){const x=P(T,c[1],.4);const h=el.offsetHeight;el.style.opacity=clamp(x*2.5);el.style.transformOrigin=c[0].includes('"msg out')?'right bottom':'left bottom';el.style.transform=`translateY(${(1-eo(x))*30}px) scale(${lerp(.82,1,back(x))})`;y+=h*eo5(x);}});
+  $('chat').style.transform=`translateY(${-Math.max(0,y-VIEW)}px)`;
+  const s1=$('sl1');if(s1)s1.className=T>=19.5?'sel':'';
+  const upi=$('upi');if(upi){upi.style.background=T>=21.9?'#0f6b5c':'#fff';upi.style.color=T>=21.9?'#fff':'#0f6b5c';}
+  let tp=-1,tg=null;if(T>19.4&&T<19.9){tp=P(T,19.4,.5);tg=s1;}else if(T>21.8&&T<22.3){tp=P(T,21.8,.5);tg=upi;}
+  if(tp>=0&&tg){const r=tg.getBoundingClientRect();st('tap',{opacity:(1-tp)*.9,left:(r.left+r.width/2-45)+'px',top:(r.top+r.height/2-45)+'px',transform:`scale(${lerp(.4,1.6,eo(tp))})`});}else $('tap').style.opacity=0;
+ }
+ if(T>23.9&&T<29.2){ktA($('s5h1'),T,24.1,.07);ktA($('s5h2'),T,24.6,.08);shine($('s5h2'),T);
+  pop($('sc2'),T,24.4,.6,40);$('sc2').style.transform+=` rotate(${-20+Math.sin(T*1.5)*8}deg) translateY(${Math.sin(T*1.8)*10}px)`;
+  rise($('wkW'),T,24.3,.45,30);const wi=Math.min(3,1+Math.floor(eio(P(T,24.3,.8))*2.99));$('wk').textContent=wi;$('wkd').textContent=wi*7;
+  rise($('recall'),T,25.75,.6,80);sheen($('rcSh'),T,26.3,1.1);
+  pop($('bookedTag'),T,27.8,.45,10);
+ }
+ if(T>28.8){const L=eo5(P(T,29.05,.9));st('bigLogo',{opacity:L,transform:`translateY(${(1-L)*60+Math.sin(T*1.5)*8}px) scale(${lerp(.6,1,L)*(1+pulse*.02)})`,filter:`drop-shadow(0 0 ${40+pulse*30}px rgba(240,170,190,.55)) blur(${(1-L)*10}px)`});
+  pop($('followW'),T,29.55,.5,30);
+  const f=$('follow');if(T>=29.95){f.innerHTML='Following <svg width="30" height="30" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#f2a6b4" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';f.style.background='rgba(255,255,255,.1)';f.style.color='#fff';const fp=P(T,29.95,.3);f.style.transform=`scale(${lerp(.86,1,back(fp))})`;}
+  else{f.innerHTML='Follow';f.style.background='linear-gradient(180deg,#fff,#f3d3d4)';f.style.color='#0b0f17';f.style.transform=`scale(${T>29.8?lerp(1,.9,P(T,29.8,.15)):1})`;}
+  rise($('cbox'),T,30.3,.5,50);
+  const txt='SALON';const nn=Math.floor(clamp((T-30.95)/.45)*txt.length);
+  $('ctype').innerHTML=nn>0?`<span>${txt.slice(0,nn)}</span><span style="opacity:${Math.floor(t*4)%2?1:0};font-weight:300">|</span>`:'<span style="opacity:.45">Add a comment…</span>';
+  const sp=P(T,31.6,.35);$('csend').style.transform=T>31.6?`scale(${lerp(.75,1,back(sp))}) rotate(${lerp(-40,0,eo(sp))}deg)`:'none';
+  rise($('kwLab'),T,31.1,.45,30);
+  pop($('kw'),T,31.2,.65,60);$('kw').style.transform+=` scale(${1+pulse*.03})`;sheen($('kwSh'),T,32.1,1.2);
+  ktA($('road'),T,32.2,.07);shine($('road'),T);
+  rise($('tagl'),T,32.9,.6,20);
+ }
+ captions(T,theme);
+ const sceneF=SC.reduce((acc,[id,a],i)=>acc+eio(P(T,a-.15,.5))*(i>0?1:0),0);
+ window.GL.render(t,T,{sceneF,lightAmt:lo,blueAmt:bo,pulse,whip,shake:sh});
+}
+window.render=render;
+window.ready=new Promise(async r=>{await document.fonts.ready;const imgs=[...document.images];await Promise.all(imgs.map(i=>i.complete?1:new Promise(x=>i.onload=x)));while(!window.GLready)await new Promise(x=>setTimeout(x,20));render(0);r(true);});
+</script>
+</body></html>
