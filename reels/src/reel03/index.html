@@ -1,0 +1,328 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Poppins',sans-serif;color:#111;--ink:#111;--or:#ff4d17;--cr:#f2ede4}
+.L{position:absolute;inset:0}
+#bgCream{background:radial-gradient(1300px 1500px at 50% 40%,#f8f4ec 0%,#efe8dc 60%,#e3dacb 100%)}
+#bgBlack{background:radial-gradient(1200px 1400px at 50% 40%,#1c1c1c 0%,#0b0b0b 70%,#050505 100%);opacity:0}
+#bgGreen{background:radial-gradient(1200px 1400px at 50% 30%,#13705d 0%,#0b4a3f 50%,#062a24 100%);opacity:0}
+#grid{background-image:linear-gradient(rgba(17,17,17,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,.06) 1px,transparent 1px);background-size:108px 108px}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.big{font-weight:800;letter-spacing:-.045em;line-height:.92;text-transform:uppercase}
+.ser{font-family:'Instrument Serif',serif;font-style:italic;letter-spacing:-.01em;line-height:1}
+.mk{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em}
+.mk>span{display:inline-block}
+.or{color:var(--or)}
+.marq{position:absolute;left:0;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px rgba(17,17,17,.12)}
+.reg{position:absolute;width:40px;height:40px}
+.reg:before,.reg:after{content:'';position:absolute;background:rgba(17,17,17,.35)}
+.reg:before{left:19px;top:0;width:2px;height:40px}.reg:after{top:19px;left:0;height:2px;width:40px}
+.ped{position:absolute;border-radius:50%}
+.tagk{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;background:#111;color:#f2ede4;font-size:22px}
+.stamp{position:absolute;border:7px solid var(--or);color:var(--or);font-weight:800;letter-spacing:.04em;padding:4px 24px;border-radius:12px;font-family:'Poppins';text-transform:uppercase;mix-blend-mode:multiply}
+/* receipt */
+.rcpt{position:absolute;background:#fbf8f2;color:#111;box-shadow:0 40px 90px rgba(0,0,0,.6);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 22px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 90deg,#0000 91deg) bottom/36px 22px repeat-x}
+.rrow{display:flex;align-items:center;gap:16px;height:96px;border-bottom:2px dashed rgba(17,17,17,.18);font-family:'JetBrains Mono',monospace;font-size:26px;position:relative}
+.rrow .cod{margin-left:auto;padding:6px 12px;border:2px solid #111;font-size:18px;letter-spacing:.1em}
+/* phone */
+.phone{position:absolute;width:640px;height:1060px;border-radius:84px;padding:14px;background:linear-gradient(145deg,#2a2a2a,#0d0d0d 50%,#333);box-shadow:0 60px 120px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.12) inset}
+.phone .bez{width:100%;height:100%;border-radius:72px;background:#000;padding:10px}
+.screen{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#efe7dc}
+.island{position:absolute;left:50%;top:14px;width:150px;height:40px;margin-left:-75px;border-radius:30px;background:#000;z-index:9}
+.sbar{height:64px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 44px 8px;font-size:21px;font-weight:600;color:#fff;background:#0f6b5c}
+.chead{height:100px;background:#0f6b5c;display:flex;align-items:center;gap:18px;padding:0 26px;color:#fff}
+.avatar{width:64px;height:64px;border-radius:50%;background:#ff4d17;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#fff}
+.chead .nm{font-size:27px;font-weight:600;line-height:1.1}
+.chead .st{font-size:19px;opacity:.85}
+.chatwrap{position:absolute;left:0;right:0;top:164px;bottom:96px;overflow:hidden;background:#efe7dc;background-image:radial-gradient(rgba(0,0,0,.045) 2px,transparent 2px);background-size:34px 34px}
+.chat{position:absolute;left:0;right:0;top:0;padding:18px 20px}
+.rowwrap{display:flow-root}
+.msg{position:relative;max-width:86%;padding:16px 22px 30px;border-radius:24px;font-size:26px;line-height:1.3;color:#111;margin-bottom:14px;box-shadow:0 2px 3px rgba(0,0,0,.08)}
+.msg .tm{position:absolute;right:16px;bottom:6px;font-size:16px;color:#667}
+.in{background:#fff;border-top-left-radius:6px}
+.qr{display:flex;gap:10px;flex-wrap:wrap;margin:-4px 0 14px}
+.qr span{padding:12px 20px;border-radius:30px;background:#fff;color:#0f6b5c;font-size:23px;font-weight:600;border:2px solid #cfe9e3}
+.qr span.sel{background:#0f6b5c;color:#fff;border-color:#0f6b5c}
+.inbar{position:absolute;left:0;right:0;bottom:0;height:96px;background:#f4f1ec;display:flex;align-items:center;gap:14px;padding:0 20px}
+.inbar .fld{flex:1;height:62px;border-radius:32px;background:#fff;color:#99a;font-size:24px;display:flex;align-items:center;padding:0 24px}
+.inbar .snd{width:62px;height:62px;border-radius:50%;background:#0f6b5c}
+.prod{display:flex;gap:16px;align-items:center;background:#f3f5f7;border-radius:16px;padding:14px}
+.btl{width:84px;height:104px;border-radius:14px;background:linear-gradient(160deg,#fff4e0,#ffd9a0);display:flex;align-items:flex-end;justify-content:center;flex:none;overflow:hidden}
+.wbtn{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:14px;background:#fff;color:#0f6b5c;font-weight:700;font-size:24px;border:2px solid #cfe9e3}
+.wbtn.sel{background:#0f6b5c;color:#fff;border-color:#0f6b5c}
+.co{position:absolute;left:610px;width:420px;padding:18px 0 18px 26px;border-left:5px solid rgba(255,255,255,.18);color:#fff}
+.co .n{font-family:'JetBrains Mono';font-size:30px;color:#ff4d17;font-weight:500}
+.co .t{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1}
+.co .s{font-family:'JetBrains Mono';font-size:19px;letter-spacing:.06em;opacity:.7;margin-top:8px;text-transform:uppercase}
+/* header + captions */
+#hdr{position:absolute;left:64px;right:64px;top:70px;height:60px;display:flex;align-items:center;justify-content:space-between;z-index:50;font-family:'JetBrains Mono';font-size:21px;letter-spacing:.16em;text-transform:uppercase}
+#hdr .l{display:flex;align-items:center;gap:16px}
+#hdr img{height:46px}
+#hdr .line{width:90px;height:2px;background:currentColor;opacity:.5}
+#hdr .pb{width:140px;height:3px;background:rgba(127,127,127,.3);position:relative}
+#hdr .pb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff4d17}
+#cap{position:absolute;left:60px;right:60px;top:1655px;text-align:center;z-index:60;font-weight:800;font-size:56px;line-height:1.2;text-transform:uppercase;letter-spacing:-.02em}
+#cap .w{display:inline-block;margin:0 7px;padding:0 10px}
+#cap .w.on{background:#ff4d17;color:#fff}
+#wipe{position:absolute;left:0;right:0;top:0;height:1920px;background:#ff4d17;z-index:75;transform:translateY(100%)}
+#wipe2{position:absolute;left:0;right:0;top:0;height:1920px;background:#111;z-index:74;transform:translateY(100%)}
+#grain{position:absolute;inset:-100px;z-index:72;pointer-events:none;opacity:.08;mix-blend-mode:overlay}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:80}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bgCream" class="L"></div><div id="bgBlack" class="L"></div><div id="bgGreen" class="L"></div>
+  <div id="grid" class="L"></div>
+  <div class="marq" id="mq" style="top:1180px;font-size:300px"></div>
+  <div class="reg" style="left:30px;top:170px"></div><div class="reg" style="right:30px;top:170px"></div><div class="reg" style="left:30px;bottom:300px"></div><div class="reg" style="right:30px;bottom:300px"></div>
+  <div class="abs mono" id="side" style="left:-330px;top:960px;width:720px;transform:rotate(-90deg);font-size:18px;opacity:.45;text-align:center">WHATSAPP AUTOMATION — D2C — COD / RTO — 2026</div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <div id="world">
+  <!-- S1 -->
+  <div class="scene" id="s1">
+    <div class="abs mono" id="s1lab" style="left:70px;top:205px;font-size:22px">FIG. 03 — D2C BRANDS ——— ₹ / MONTH</div>
+    <div class="abs big" id="s1h1" style="left:64px;top:255px;font-size:150px"></div>
+    <div class="abs ser or" id="s1h2" style="left:70px;top:555px;font-size:84px"></div>
+    <div class="abs" id="circ" style="left:240px;top:640px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a4a,#ff4d17 55%,#e2380a)"></div>
+    <div class="ped" id="ped" style="left:330px;top:1140px;width:420px;height:110px;background:radial-gradient(ellipse at 50% 40%,#3a3a3a,#111 70%);box-shadow:0 30px 60px rgba(0,0,0,.35)"></div>
+    <div class="abs" id="parW" style="left:260px;top:760px;width:560px"><img src="parcel.png" id="parcel" style="width:100%;filter:drop-shadow(0 40px 40px rgba(0,0,0,.35))"></div>
+    <img src="bubble.png" id="bub1" class="abs" style="left:150px;top:700px;width:220px;filter:drop-shadow(0 25px 30px rgba(0,0,0,.3))">
+    <div class="abs" id="inc" style="left:70px;top:1290px">
+      <div class="mono" style="font-size:20px;opacity:.6">Aapki monthly income ↓</div>
+      <div style="display:flex;align-items:baseline;gap:16px"><div id="revNum" class="big" style="font-size:150px">₹0</div><div class="mono or" style="font-size:30px;font-weight:500">/MONTH</div></div>
+    </div>
+    <div class="abs" id="chips" style="left:70px;top:1500px;display:flex;gap:14px"></div>
+  </div>
+
+  <!-- S2 BLACK -->
+  <div class="scene" id="s2">
+    <div class="abs big" id="s2h1" style="left:64px;top:225px;font-size:150px;color:#f2ede4"></div>
+    <div class="abs ser or" id="s2h2" style="left:70px;top:375px;font-size:88px"></div>
+    <div class="rcpt" id="rcpt" style="left:150px;top:530px;width:780px;height:900px;padding:40px 44px">
+      <div class="mono" style="font-size:20px;opacity:.6;text-align:center">— GLOW SKIN CO. —</div>
+      <div style="text-align:center;font-weight:800;font-size:40px;letter-spacing:-.02em;margin:6px 0 16px">TODAY'S ORDERS</div>
+      <div id="rList" style="border-top:3px solid #111"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px"><div class="mono" style="font-size:22px">RTO RATE</div><div id="rto" class="big or" style="font-size:110px">0%</div></div>
+      <svg class="abs" style="left:44px;bottom:50px" width="260" height="50"><g fill="#111" id="bc"></g></svg>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="scene" id="s3">
+    <div class="abs big" id="s3h1" style="left:64px;top:225px;font-size:140px"></div>
+    <div class="abs ser or" id="s3h2" style="left:70px;top:375px;font-size:96px"></div>
+    <div class="abs mono" style="left:80px;top:610px;font-size:20px;opacity:.55">ORDER #1044 · CASH ON DELIVERY</div>
+    <div class="abs" style="left:150px;top:830px;width:780px;border-top:4px dashed rgba(17,17,17,.35)"></div>
+    <div class="abs" id="trk" style="left:150px;top:828px;height:8px;width:0;background:#111"></div>
+    <div class="abs mono" style="left:80px;top:870px;font-size:20px;text-align:center;width:150px"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6v10H3z" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><rect x="8" y="13" width="8" height="7" fill="none" stroke="#111" stroke-width="1.6"/></svg><br>WAREHOUSE</div>
+    <div class="abs mono" style="left:850px;top:870px;font-size:20px;text-align:center;width:150px"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="none" stroke="#111" stroke-width="1.6"/></svg><br>CUSTOMER</div>
+    <img src="parcel.png" id="par2" class="abs" style="left:90px;top:660px;width:230px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.25))">
+    <div class="stamp" id="refused" style="left:610px;top:640px;font-size:64px">REFUSED</div>
+    <svg id="retArrow" class="abs" style="left:150px;top:960px;opacity:0" width="780" height="60" viewBox="0 0 780 60"><path id="retP" d="M770 30 H20" stroke="#ff4d17" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="760" stroke-dashoffset="760"/><path d="M44 8 20 30l24 22" stroke="#ff4d17" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <div class="abs mono" id="shL" style="left:70px;top:1090px;font-size:21px;opacity:.6">SHIPPING · DONO TARAF ↓</div>
+    <div class="abs big" style="left:64px;top:1135px;font-size:130px;display:flex;gap:26px"><span id="sh1">₹80</span><span id="shp" class="or">+</span><span id="sh2">₹80</span><span id="she" class="or">=</span></div>
+    <div class="abs big or" id="sht" style="left:64px;top:1275px;font-size:200px">−₹160</div>
+  </div>
+
+  <!-- S4 GREEN -->
+  <div class="scene" id="s4">
+    <div class="abs big" id="s4h1" style="left:64px;top:205px;font-size:112px;color:#fff"></div>
+    <div class="abs ser" id="s4h2" style="left:70px;top:318px;font-size:96px;color:#ffb38f"></div>
+    <div class="abs" id="phoneW" style="left:60px;top:470px;width:525px;height:870px">
+    <div class="phone" id="phone" style="left:0;top:0;transform-origin:0 0"><div class="bez"><div class="screen">
+        <div class="island"></div>
+        <div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div>
+        <div class="chead"><div class="avatar">G</div><div><div class="nm">Glow Skin Co.</div><div class="st">Order assistant · online</div></div></div>
+        <div class="chatwrap"><div class="chat" id="chat"></div></div>
+        <div class="inbar"><div class="fld">Message</div><div class="snd"></div></div>
+    </div></div></div>
+    </div>
+    <div id="cos"></div>
+    <div class="abs" id="holdW" style="left:60px;top:1110px;width:525px;text-align:center;z-index:6"><span style="display:inline-flex;align-items:center;gap:16px;background:#ff4d17;color:#fff;padding:18px 28px;font-weight:800;font-size:40px;text-transform:uppercase;letter-spacing:-.02em;box-shadow:0 20px 40px rgba(0,0,0,.35)"><svg width="36" height="36" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="#fff"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#fff"/></svg>Shipping hold</span></div>
+    <div id="disc" class="abs" style="left:440px;top:760px;width:190px;height:190px;border-radius:50%;background:#ff4d17;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 20px 50px rgba(0,0,0,.4);z-index:7"><div style="font-size:70px;line-height:1">5%</div><div class="mono" style="font-size:22px">OFF</div></div>
+    <div id="tap" class="abs" style="width:80px;height:80px;border-radius:50%;border:5px solid #ff4d17;opacity:0;z-index:7"></div>
+  </div>
+
+  <!-- S5 CTA -->
+  <div class="scene" id="s5">
+    <div class="abs big" id="c1" style="left:58px;top:215px;font-size:196px"></div>
+    <div class="abs" id="folW" style="left:70px;top:470px;display:flex;align-items:center;gap:18px"><img src="logo_mark.png" style="height:64px"><div id="follow" style="padding:16px 30px;background:#111;color:#fff;font-weight:700;font-size:32px">Follow @acrossads</div></div>
+    <div class="abs" id="ccirc" style="left:150px;top:600px;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a4a,#ff4d17 55%,#e2380a);box-shadow:0 40px 80px rgba(226,56,10,.35)"></div>
+    <div class="abs mono" id="ck" style="left:0;right:0;top:720px;text-align:center;font-size:24px;color:#fff;opacity:.9">COMMENT KARO ↓</div>
+    <div class="abs big" id="kw" style="left:0;right:0;top:790px;text-align:center;font-size:270px;color:#fff">D2C</div>
+    <div class="abs" id="cbox" style="left:230px;top:1100px;width:620px;height:110px;border-radius:60px;background:#fff;display:flex;align-items:center;padding:0 16px 0 34px;gap:16px;box-shadow:0 20px 40px rgba(0,0,0,.2)">
+      <div style="font-size:34px;font-weight:600;flex:1;white-space:nowrap" id="ctype"></div>
+      <div id="csend" style="width:78px;height:78px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5Z" fill="#fff"/></svg></div>
+    </div>
+    <div class="abs ser" id="road" style="left:0;right:0;top:1420px;text-align:center;font-size:84px"></div>
+    <div class="abs mono" id="tagl" style="left:0;right:0;top:1850px;text-align:center;font-size:19px;opacity:.55">Ads bring the lead in. Our AI closes it.</div>
+  </div>
+  </div>
+
+  <div id="hdr"><div class="l"><img src="logo_mark.png"><span>Acrossads</span><span class="line"></span><span style="opacity:.6">Field notes</span></div><div class="l"><span>03 / 15</span><span class="pb"><i id="prog"></i></span></div></div>
+  <div id="cap"></div>
+  <canvas id="grain" width="640" height="1140" style="width:1280px;height:2120px"></canvas>
+  <div id="wipe2"></div><div id="wipe"></div>
+  <div id="flash"></div>
+</div>
+<script src="words.js"></script>
+<script type="module">
+import './gl.js';
+const D=0.25, DUR=38.0;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eo5=x=>1-Math.pow(1-x,5);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ei=x=>x*x*x;
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function st(el,o){if(typeof el==='string')el=$(el);for(const k in o)el.style[k]=o[k];}
+function pop(el,t,a,d=.45,dy=40){const x=P(t,a,d);st(el,{opacity:x>0?1:0,transform:`translateY(${(1-eo(x))*dy}px) scale(${lerp(.5,1,back(x))})`});return x;}
+function slideIn(el,t,a,d=.5,dx=-120){const x=eo5(P(t,a,d));st(el,{opacity:x>0?1:0,transform:`translateX(${(1-x)*dx}px)`,clipPath:`inset(0 ${(1-x)*100}% 0 0)`});return x;}
+function kt(el,html){el.innerHTML=html.split('|').map(g=>g.split(' ').map(w=>`<span class="mk"><span>${w.replace(/\.$/,'<b class="or" style="font-weight:inherit">.</b>')}</span></span>`).join(' ')).join('<br>');}
+function ktA(el,t,a,step=.07,d=.5){el.querySelectorAll('.mk>span').forEach((w,i)=>{const x=eo5(P(t,a+i*step,d));w.style.transform=`translateY(${(1-x)*110}%)`;});}
+function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function fmtINR(n){n=Math.round(n);const s=String(n);if(s.length<=3)return s;let l=s.slice(-3),r=s.slice(0,-3);r=r.replace(/\B(?=(\d{2})+(?!\d))/g,',');return r+','+l;}
+
+kt($('s1h1'),'D2C brands|ko becho.');
+kt($('s1h2'),'har mahine, aaram se.');
+kt($('s2h1'),'Fake COD');
+kt($('s2h2'),'= paisa barbaad.');
+kt($('s3h1'),'Parcel gaya.');
+kt($('s3h2'),'…wapas aaya.');
+kt($('s4h1'),'WhatsApp flow');
+kt($('s4h2'),'RTO pe brake.');
+kt($('c1'),'Comment');
+kt($('road'),'full roadmap DM mein.');
+$('mq').textContent=Array(8).fill('D2C • COD • RTO •').join(' ');
+
+const CH=[['B01','+20K',3.2],['B02','+20K',3.7],['B03','+20K',4.55],['B04','+20K',5.65]];
+CH.forEach(([n,v],i)=>{const d=document.createElement('div');d.className='tagk mono';d.id='ch'+i;d.innerHTML=`<span style="opacity:.6">BRAND_${n.slice(1)}</span><span style="color:#ff7a4a;font-weight:500">${v}</span>`;$('chips').appendChild(d);});
+const OR=[['#1041','PRIYA S.','₹1,299',0],['#1042','ROHIT K.','₹899',8.75],['#1043','ANKIT M.','₹1,499',8.95],['#1044','SANA R.','₹2,199',9.15],['#1045','VIKAS T.','₹749',9.35]];
+OR.forEach(([id,n,a,f],i)=>{const d=document.createElement('div');d.className='rrow';d.id='or'+i;d.innerHTML=`<span style="opacity:.55">${id}</span><span style="width:190px">${n}</span><span style="font-weight:500">${a}</span><span class="cod">COD</span>${f?`<div class="stamp" id="ofk${i}" style="right:120px;top:12px;font-size:34px;border-width:5px;padding:0 14px">FAKE?</div>`:''}`;$('rList').appendChild(d);});
+{let x=0,r=rnd(5),g='';while(x<250){const w=1+Math.floor(r()*4);g+=`<rect x="${x}" y="0" width="${w}" height="50"/>`;x+=w+1+Math.floor(r()*3);}$('bc').innerHTML=g;}
+const CO=[['01','Tap to confirm','COD order → WhatsApp confirm',20.0],['02','Fake = hold','No confirm → shipping hold',22.0],['03','Prepaid offer','5% off → UPI pay',25.6],['04','Cart reminder','Product photo ke saath',28.96]];
+CO.forEach(([n,t,s],i)=>{const d=document.createElement('div');d.className='co';d.id='co'+i;d.style.top=(520+i*205)+'px';d.innerHTML=`<div class="n">${n}</div><div class="t">${t}</div><div class="s">${s}</div>`;$('cos').appendChild(d);});
+const BOTTLE=`<div class="btl"><svg width="56" height="92" viewBox="0 0 56 92"><rect x="20" y="2" width="16" height="18" rx="4" fill="#3b3b3b"/><rect x="16" y="18" width="24" height="8" rx="2" fill="#555"/><rect x="8" y="26" width="40" height="64" rx="10" fill="#f2a23a"/><rect x="14" y="44" width="28" height="22" rx="4" fill="#fff" opacity=".9"/><rect x="18" y="50" width="20" height="3" rx="1.5" fill="#f2a23a"/><rect x="18" y="57" width="14" height="3" rx="1.5" fill="#ccc"/></svg></div>`;
+const CHAT=[
+ [`<div class="msg in" style="padding:14px 14px 30px"><div style="font-weight:800;font-size:25px;margin:2px 6px 10px">New order #1043</div><div class="prod">${BOTTLE}<div><div style="font-weight:700;font-size:24px">Vitamin C Serum</div><div style="font-size:21px;color:#778">30 ml · Qty 1</div><div style="font-weight:800;font-size:26px;margin-top:4px">₹1,499 · <span style="color:#c46a00">Cash on delivery</span></div></div></div><div style="margin:12px 6px 0;font-size:24px">Order confirm karne ke liye tap karein:</div><span class="tm">8:12 PM</span></div>`,17.6],
+ [`<div class="qr"><span id="bC">✓ Confirm order</span><span>✕ Cancel</span></div>`,19.6],
+ [`<div class="msg in" style="border:3px solid #25D366"><div style="font-weight:800;color:#0f8f6a;font-size:26px">✓ Order confirmed!</div>Prepaid pe switch karein aur paayein <b>5% OFF</b>.<a class="wbtn" id="upi">Pay ₹1,424 via UPI</a><span class="tm">8:13 PM</span></div>`,25.65],
+ [`<div class="msg in" style="padding:14px 14px 30px"><div style="margin:2px 6px 10px;font-size:24px;font-weight:600">Aapka cart wait kar raha hai!</div><div class="prod" id="cartP">${BOTTLE}<div><div style="font-weight:700;font-size:24px">Vitamin C Serum</div><div style="font-weight:800;font-size:26px;margin-top:4px">₹1,499</div></div></div><a class="wbtn" id="comp">Complete order →</a><span class="tm">Next day</span></div>`,28.95],
+];
+CHAT.forEach((c,i)=>{const w=document.createElement('div');w.className='rowwrap';w.id='cm'+i;w.innerHTML=c[0];$('chat').appendChild(w);});
+
+const CHUNKS=[];{let cur=[];WORDS.forEach((w,i)=>{cur.push(w);const nx=WORDS[i+1];if(/[.,]$/.test(w[0])||cur.length>=3||(nx&&nx[1]-w[2]>.3)||!nx){CHUNKS.push(cur);cur=[];}});}
+function captions(T,dark){let ci=-1;for(let i=0;i<CHUNKS.length;i++)if(T>=CHUNKS[i][0][1]-.06)ci=i;const cap=$('cap');if(ci<0){cap.innerHTML='';return}
+ cap.style.color=dark?'#fff':'#111';
+ cap.innerHTML=CHUNKS[ci].map(w=>{const sp=T>=w[1]-.03,cur=sp&&T<w[2]+.1;const c=w[0].replace(/[.,]$/,'');const k=P(T,w[1]-.03,.12);
+  return `<span class="w${cur?' on':''}" style="${sp?'':'opacity:0;'}transform:translateY(${(1-eo(k))*-14}px)">${c}</span>`}).join('');}
+
+const gc=$('grain'),gx=gc.getContext('2d');const gImg=gx.createImageData(640,1140);
+function grain(seed){const r=rnd(seed);const d=gImg.data;for(let i=0;i<d.length;i+=4){const v=r()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}gx.putImageData(gImg,0,0);}
+
+const SC=[['s1',0,7.6],['s2',7.6,11.66],['s3',11.66,17.25],['s4',17.25,31.88],['s5',31.88,99]];
+const CUTS=[7.6,11.66,17.25,31.88];
+const BG=['cream','black','cream','green','cream'];
+const DROP=17.25+D;
+function beatPulse(t){if(t>DROP-1&&t<DROP)return 0;const b=Math.floor(t/.5)*.5;const k=Math.round(b/.5);return ((k%2===0)?1:.4)*((k%4===0)?1.4:1)*Math.exp(-(t-b)*10);}
+function shakeAt(T){let a=0;[[6.3,.45,18],[9.0,.3,10],[13.72,.5,26],[17.25,.4,16]].forEach(([t0,d,amp])=>{const x=P(T,t0,d);if(x>0&&x<1)a+=amp*(1-x)*(1-x);});return [Math.sin(T*93)*a,Math.cos(T*71)*a];}
+
+function render(t){
+ const T=t-D;
+ grain(Math.floor(t*30)+1);
+ let si=0;SC.forEach(([id,a,b],i)=>{if(T>=a)si=i;});
+ const bg=BG[si];
+ $('bgBlack').style.opacity=bg==='black'?1:0;$('bgGreen').style.opacity=bg==='green'?1:0;
+ const dark=bg!=='cream';
+ $('grid').style.opacity=dark?.25:1;$('grid').style.filter=dark?'invert(1)':'none';
+ document.querySelectorAll('.reg').forEach(r=>r.style.filter=dark?'invert(1)':'none');
+ $('side').style.color=dark?'#fff':'#111';
+ $('hdr').style.color=dark?'#fff':'#111';
+ $('mq').style.webkitTextStroke=dark?'2px rgba(255,77,23,.35)':'2px rgba(17,17,17,.12)';
+ $('mq').style.transform=`translateX(${-((t*120)%1400)}px)`;$('mq').style.top=(si===1?1440:si===3?1420:1180)+'px';
+ $('mq').style.opacity=si===4?0:1;
+ $('prog').style.width=(clamp(t/DUR)*100)+'%';
+ // wipes
+ let w1=100,w2=100;CUTS.forEach((c,i)=>{const d=T-c;if(d>-.26&&d<.3){const cov=d<0?ei(P(d,-.26,.26)):1,rev=d<0?0:eo(P(d,0,.3));w1=Math.min(w1,lerp(100,0,cov)-rev*100);const d2=d-.06;const cov2=d2<0?ei(P(d2,-.26,.26)):1,rev2=d2<0?0:eo(P(d2,0,.3));w2=Math.min(w2,lerp(100,0,cov2)-rev2*100);}});
+ $('wipe').style.transform=`translateY(${w1}%)`;$('wipe2').style.transform=`translateY(${w2}%)`;
+ const pulse=beatPulse(t)*(T<36.4?1:0)+(T>16.3&&T<17.25?eio(P(T,16.3,.95))*.5:0);
+ const sh=shakeAt(T);
+ st('world',{transform:`translate(${sh[0]}px,${sh[1]}px) scale(${1+pulse*.012+((T>16.6&&T<17.25)?eio(P(T,16.6,.65))*.08:0)})`});
+ let fl=0;[[6.3,.3,.3],[17.25,.4,.6]].forEach(([a,d,m])=>{const x=P(T,a,d);if(x>0&&x<1)fl=Math.max(fl,(1-x)*m);});$('flash').style.opacity=fl;
+ SC.forEach(([id,a,b])=>{$(id).style.display=(T>=a&&T<b)?'block':'none';});
+
+ if(T<7.7){slideIn($('s1lab'),T,0,.5,-60);ktA($('s1h1'),T,0.9,.09);ktA($('s1h2'),T,2.6,.08);
+  const c=P(T,0.15,.6);st('circ',{transform:`scale(${back(c)*(1+pulse*.025)*(T>6.3?1+.06*Math.exp(-(T-6.3)*5):1)})`,opacity:c>0?1:0});
+  const pd=eo5(P(T,0.3,.5));st('ped',{opacity:pd,transform:`scaleX(${pd})`});
+  const pw=P(T,0.35,.7);st('parW',{opacity:pw>0?1:0,transform:`translateY(${(1-eo5(pw))*-500+Math.sin(T*1.6)*10}px) rotate(${lerp(-25,-4,back(pw))+Math.sin(T*1.1)*2}deg)`});
+  pop($('bub1'),T,0.6,.5,30);$('bub1').style.transform+=` rotate(${-8+Math.sin(T*2)*5}deg) translateY(${Math.sin(T*2.4)*10}px)`;
+  slideIn($('inc'),T,2.85,.5,-100);
+  let v=0;if(T<5.1)v=lerp(0,50000,eo(P(T,3.0,2.0)));else if(T<5.6)v=50000;else v=lerp(50000,80000,eo(P(T,5.6,.6)));
+  $('revNum').textContent='₹'+fmtINR(v);$('revNum').style.color=T>6.3?'#ff4d17':'#111';
+  CH.forEach(([n,vv,a],i)=>pop($('ch'+i),T,a,.4,20));
+ }
+ if(T>7.5&&T<11.8){ktA($('s2h1'),T,7.65,.1);ktA($('s2h2'),T,10.4,.08);
+  const r=eo5(P(T,7.75,.6));st('rcpt',{transform:`translateY(${(1-r)*900}px) rotate(${lerp(8,-2.5,r)}deg)`});
+  OR.forEach(([id,n,a,f],i)=>{const el=$('or'+i);el.style.opacity=T>8.0+i*.1?1:0;
+   const fk=$('ofk'+i);if(fk){const k=P(T,f,.3);fk.style.opacity=k>0?1:0;fk.style.transform=`rotate(${-8+i*3}deg) scale(${lerp(2.2,1,eo5(k))})`;}});
+  $('rto').textContent=Math.round(lerp(0,32,eo(P(T,8.7,1.4))))+'%';
+ }
+ if(T>11.5&&T<17.4){ktA($('s3h1'),T,11.7,.09);ktA($('s3h2'),T,14.75,.1);
+  const go=eio(P(T,12.0,1.4)),bk=eio(P(T,14.8,1.2));
+  $('trk').style.width=(go*780-bk*780)+'px';
+  st('par2',{left:(lerp(90,760,go)-lerp(0,670,bk))+'px',transform:`rotate(${Math.sin(T*9)*((go>0&&go<1)||(bk>0&&bk<1)?5:0)}deg) translateY(${-Math.abs(Math.sin(T*10))*((go>0&&go<1)||(bk>0&&bk<1)?14:0)}px)`});
+  const rf=P(T,13.72,.3);st('refused',{opacity:rf>0?1:0,transform:`rotate(-12deg) scale(${lerp(3,1,eo5(rf))})`});
+  const ra=P(T,14.8,1.2);$('retArrow').style.opacity=ra>0?1:0;$('retP').style.strokeDashoffset=760*(1-eio(ra));
+  slideIn($('shL'),T,15.0,.4,-60);
+  [['sh1',15.12],['shp',15.42],['sh2',15.5],['she',16.1]].forEach(([id,a])=>pop($(id),T,a,.3,30));
+  const s=P(T,16.35,.35);st('sht',{opacity:s>0?1:0,transform:`scale(${lerp(1.8,1,eo5(s))})`,transformOrigin:'left center'});
+ }
+ if(T>17&&T<32){ktA($('s4h1'),T,17.35,.09);ktA($('s4h2'),T,17.8,.09);
+  const ph=eo5(P(T,17.3,.7));st('phoneW',{opacity:ph,transform:`translateY(${(1-ph)*400}px)`});st('phone',{transform:`scale(.82) rotate(${lerp(-6,0,ph)}deg)`});
+  CO.forEach(([n,tt,s,a],i)=>{const el=$('co'+i);const x=eo5(P(T,17.6+i*.08,.5));const on=T>=a;const k=P(T,a,.35);
+   el.style.opacity=x*(on?1:.32);el.style.transform=`translateX(${(1-x)*120+(on?0:0)}px) scale(${on?lerp(1.08,1,eo(k)):1})`;el.style.borderLeftColor=on?'#ff4d17':'rgba(255,255,255,.18)';el.style.background=on?`linear-gradient(90deg,rgba(255,77,23,${.18*(1-k)+.06}),transparent)`:'none';});
+  const hx=pop($('holdW'),T,22.1,.45,30);if(T>25.35)$('holdW').style.opacity=1-P(T,25.35,.25);
+  const dx=pop($('disc'),T,27.75,.45,20);$('disc').style.transform+=` rotate(${lerp(-40,-10,eo(P(T,27.75,.5)))}deg) scale(${1+pulse*.03})`;if(T>28.8)$('disc').style.opacity=1-P(T,28.8,.25);
+  let y=0;const VIEW=1060-28-20-164-96-36;
+  CHAT.forEach((c,i)=>{const el=$('cm'+i);const vis=T>=c[1];el.style.display=vis?'block':'none';
+   if(vis){const x=P(T,c[1],.35);const h=el.offsetHeight;el.style.opacity=clamp(x*3);el.style.transformOrigin='left bottom';el.style.transform=`translateY(${(1-eo(x))*30}px) scale(${lerp(.85,1,back(x))})`;y+=h*eo5(x);}});
+  $('chat').style.transform=`translateY(${-Math.max(0,y-VIEW)}px)`;
+  const bC=$('bC');if(bC)bC.className=T>=20.5?'sel':'';
+  const upi=$('upi');if(upi)upi.className='wbtn'+(T>=26.9?' sel':'');
+  const cp=$('cartP');if(cp)cp.style.boxShadow=T>30.05&&T<31.2?`0 0 0 ${3+3*Math.abs(Math.sin(T*6))}px rgba(255,77,23,.7)`:'none';
+  const comp=$('comp');if(comp)comp.className='wbtn'+(T>=31.0?' sel':'');
+  let tp=-1,tg=null;if(T>20.4&&T<20.9){tp=P(T,20.4,.5);tg=bC;}else if(T>26.8&&T<27.3){tp=P(T,26.8,.5);tg=upi;}else if(T>30.9&&T<31.4){tp=P(T,30.9,.5);tg=comp;}
+  if(tp>=0&&tg){const r=tg.getBoundingClientRect();st('tap',{opacity:(1-tp),left:(r.left+r.width/2-40)+'px',top:(r.top+r.height/2-40)+'px',transform:`scale(${lerp(.4,1.7,eo(tp))})`});}else $('tap').style.opacity=0;
+ }
+ if(T>31.7){ktA($('c1'),T,31.95,.1);
+  slideIn($('folW'),T,32.3,.5,-80);
+  const f=$('follow');if(T>=32.85){f.textContent='Following ✓';f.style.background='#ff4d17';f.style.transform=`scale(${lerp(.88,1,back(P(T,32.85,.3)))})`;}else{f.textContent='Follow @acrossads';f.style.background='#111';f.style.transform=`scale(${T>32.7?lerp(1,.92,P(T,32.7,.15)):1})`;}
+  const cc=P(T,33.1,.6);st('ccirc',{opacity:cc>0?1:0,transform:`scale(${back(cc)*(1+pulse*.02)})`});
+  pop($('ck'),T,33.5,.4,20);
+  const txt='D2C';const nn=Math.floor(clamp((T-33.95)/.3)*txt.length);
+  $('ctype').innerHTML=nn>0?`<span>${txt.slice(0,nn)}</span><span style="opacity:${Math.floor(t*4)%2?1:0};font-weight:300">|</span>`:'<span style="opacity:.4">Add a comment…</span>';
+  pop($('cbox'),T,33.5,.45,40);
+  const k=P(T,34.2,.45);st('kw',{opacity:k>0?1:0,transform:`scale(${lerp(2,1,eo5(k))*(1+pulse*.03)})`});
+  const sp=P(T,34.5,.3);$('csend').style.transform=T>34.5?`scale(${lerp(.7,1,back(sp))}) rotate(${lerp(-40,0,eo(sp))}deg)`:'none';
+  ktA($('road'),T,35.1,.07);
+  slideIn($('tagl'),T,35.6,.5,-40);
+ }
+ captions(T,dark);
+ const sceneF=si+eio(P(T,SC[si][1]-.15,.5))*0;
+ window.GL.render(t,T,{sceneF:si,lightAmt:dark?0:1,blueAmt:0,pulse,whip:0,shake:sh});
+}
+window.render=render;
+window.ready=new Promise(async r=>{await document.fonts.ready;const imgs=[...document.images];await Promise.all(imgs.map(i=>i.complete?1:new Promise(x=>i.onload=x)));while(!window.GLready)await new Promise(x=>setTimeout(x,20));render(0);r(true);});
+</script>
+</body></html>
