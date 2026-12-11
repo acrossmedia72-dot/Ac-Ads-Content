@@ -4,7 +4,7 @@ from PIL import Image
 from pikepdf import PdfImage
 SRC,DST=sys.argv[1],sys.argv[2]
 BLUE_H=226/360
-KEEP={(2880,1554),(2880,1368),(780,1688)}
+KEEP={(929,1000),(2880,1554),(2880,1368),(780,1688)}
 def mapc(r,g,b):
     h,s,v=colorsys.rgb_to_hsv(r,g,b)
     hd=h*360
