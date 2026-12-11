@@ -1,0 +1,399 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Charter Premium Attendance App Proposal</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0A0A0F;--navy:#111634;--blue:#5B86FF;--blue2:#1E4FD8;--line:rgba(91,134,255,.22);--txt:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5)}
+html,body{background:var(--bg);font-family:'Poppins',sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:794px;height:1123px;overflow:hidden;background:var(--bg);page-break-after:always;padding:64px 62px 0}
+.page:last-child{page-break-after:auto}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.orbit{position:absolute;pointer-events:none}
+.lab{display:flex;align-items:center;gap:10px;font-size:9.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--blue)}
+.lab i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.lab b{font-weight:600;color:rgba(255,255,255,.35)}
+h1{font-weight:800;font-size:40px;line-height:1.02;letter-spacing:-.035em;margin-top:14px}
+h1 em,.bt{font-style:normal;background:linear-gradient(95deg,#7aa0ff,#5B86FF 45%,#3d6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:13px;line-height:1.65;color:var(--txt);margin-top:12px;max-width:620px}
+.lead strong,.txt strong{color:#fff;font-weight:600}
+h3{font-size:13.5px;font-weight:700;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h3:before{content:'';width:16px;height:2px;background:var(--blue);border-radius:2px}
+.card{position:relative;border-radius:16px;background:linear-gradient(160deg,rgba(91,134,255,.08),rgba(255,255,255,.015) 60%);border:1px solid var(--line);box-shadow:0 0 0 1px rgba(255,255,255,.02) inset,0 20px 50px rgba(0,0,0,.35)}
+.note{border-radius:16px;padding:16px 20px;font-size:12px;line-height:1.65;color:var(--txt);background:linear-gradient(120deg,rgba(30,79,216,.22),rgba(30,79,216,.06));border:1px solid rgba(91,134,255,.35)}
+.note strong{color:#fff;font-weight:600}
+.bul{list-style:none;font-size:12px;line-height:1.6;color:var(--txt)}
+.bul li{position:relative;padding-left:22px;margin-bottom:7px}
+.bul li:before{content:'';position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--blue);background:radial-gradient(circle,var(--blue) 30%,transparent 35%)}
+.bul strong{color:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:14px}
+th{font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);text-align:left;padding:8px 10px;border-bottom:1px solid rgba(91,134,255,.45)}
+td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--txt);vertical-align:top;line-height:1.5}
+td:first-child{color:#fff;font-weight:600}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;padding:3px 10px;border-radius:30px;font-size:9.5px;font-weight:600}
+.v1{background:rgba(91,134,255,.16);color:#9db8ff;border:1px solid rgba(91,134,255,.35)}
+.v2{background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.12)}
+.foot{position:absolute;left:62px;right:62px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35);border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.foot .n{font-weight:700;color:var(--blue);letter-spacing:.1em;font-size:10px}
+.onum{position:absolute;right:58px;top:46px;font-size:96px;font-weight:800;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(91,134,255,.28);line-height:1}
+.small{font-size:9.5px;color:var(--dim);line-height:1.6}
+/* app mock */
+.mock{border-radius:16px;background:#0d1024;border:1px solid var(--line);overflow:hidden;display:flex;box-shadow:0 30px 70px rgba(10,20,80,.45)}
+.side{width:128px;background:#0a0c1c;border-right:1px solid rgba(255,255,255,.06);padding:14px 10px;font-size:8.5px;color:var(--dim)}
+.side .nm{font-weight:700;font-size:9.5px;color:#fff;letter-spacing:.06em;line-height:1.25}
+.side .it{padding:6px 8px;border-radius:20px;margin-top:4px}
+.side .it.on{background:linear-gradient(90deg,var(--blue2),var(--blue));color:#fff;font-weight:600}
+.main{flex:1;padding:14px 16px}
+.k{border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);padding:8px 10px}
+.k .l{font-size:7.5px;color:var(--dim)}.k .v{font-size:18px;font-weight:700;margin-top:2px}.k .s{font-size:7px;margin-top:2px}
+.mt{width:100%;font-size:7.5px;margin-top:6px}.mt td,.mt th{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.05);font-size:7.5px}.mt th{font-size:6.5px;letter-spacing:.1em;border-bottom:1px solid rgba(91,134,255,.3)}
+.av{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-size:6.5px;font-weight:700;background:linear-gradient(135deg,#5B86FF,#1E4FD8);color:#fff;margin-right:6px;vertical-align:middle}
+.st{display:inline-block;padding:2px 7px;border-radius:20px;font-size:6.5px;font-weight:600}
+.ok{background:rgba(80,220,150,.12);color:#6fe3a8}.late{background:rgba(255,190,90,.12);color:#ffc46b}.lv{background:rgba(160,140,255,.14);color:#b7a8ff}.out{background:rgba(255,90,90,.12);color:#ff8a8a}
+.btn{display:inline-block;padding:5px 11px;border-radius:20px;font-size:7.5px;font-weight:600}
+.bb{background:linear-gradient(90deg,var(--blue2),var(--blue));color:#fff}.bo{border:1px solid rgba(255,255,255,.25);color:#fff}
+.phone{width:246px;height:470px;border-radius:34px;background:#0b0e20;border:1.5px solid rgba(91,134,255,.35);padding:16px 14px;position:relative;box-shadow:0 30px 60px rgba(10,20,80,.5),0 0 0 6px rgba(255,255,255,.02)}
+.tab{position:absolute;left:0;right:0;bottom:0;height:50px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-around;align-items:center;font-size:7px;color:var(--dim);border-radius:0 0 34px 34px;background:#090b18}
+.tab span{display:flex;flex-direction:column;align-items:center;gap:3px}.tab i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}.tab .on{color:var(--blue)}.tab .on i{background:var(--blue);border-color:var(--blue)}
+</style></head>
+<body>
+
+<!-- 01 COVER -->
+<section class="page" style="padding:0">
+  <div class="glow" style="width:620px;height:620px;left:220px;top:120px;background:rgba(30,79,216,.38)"></div>
+  <div class="glow" style="width:380px;height:380px;left:-120px;top:720px;background:rgba(91,134,255,.18)"></div>
+  <svg class="orbit" style="left:0;top:0" width="794" height="1123" viewBox="0 0 794 1123">
+    <g fill="none" stroke="rgba(91,134,255,.28)" stroke-width="1"><ellipse cx="520" cy="430" rx="330" ry="120" transform="rotate(-24 520 430)"/><ellipse cx="520" cy="430" rx="250" ry="250" stroke-dasharray="2 6"/><ellipse cx="520" cy="430" rx="400" ry="160" transform="rotate(18 520 430)" stroke="rgba(91,134,255,.16)"/></g>
+    <circle cx="246" cy="545" r="5" fill="#5B86FF"/><circle cx="246" cy="545" r="14" fill="rgba(91,134,255,.25)"/><circle cx="782" cy="300" r="4" fill="#9db8ff"/>
+  </svg>
+  <div style="position:absolute;left:62px;right:62px;top:56px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.32em">CHARTER PREMIUM <span style="color:rgba(255,255,255,.4);font-weight:500">PVT LTD</span></div>
+    <div class="lab"><i></i>Proposal · December 2026</div>
+  </div>
+  <!-- phone hero -->
+  <div class="phone" style="position:absolute;left:470px;top:190px;transform:rotate(8deg)">
+    <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--dim)"><span style="font-weight:700;color:#fff;letter-spacing:.1em">CP</span><span>Thu, 10 Dec</span></div>
+    <div style="margin-top:16px;font-size:9px;color:var(--blue);font-weight:600;letter-spacing:.2em">HELLO,</div><div style="font-size:20px;font-weight:800;letter-spacing:-.02em">Aarav</div>
+    <div style="font-size:8px;color:var(--dim)">Shift 10:00 – 19:00 · Mumbai HQ</div>
+    <div style="margin:26px auto 0;width:138px;height:138px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7aa0ff,#1E4FD8 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(91,134,255,.1),0 0 60px rgba(91,134,255,.6)"><div style="font-size:16px;font-weight:800;letter-spacing:.06em">PUNCH IN</div><div style="font-size:8px;opacity:.8">tap to take selfie</div></div>
+    <div style="display:flex;gap:8px;margin-top:22px"><div class="k" style="flex:1"><div class="s" style="color:#6fe3a8;font-size:8px;font-weight:600">● Inside office</div><div class="l">32 m from HQ</div></div><div class="k" style="flex:1"><div style="font-size:8px;font-weight:600">Selfie</div><div class="l">Face check ready</div></div></div>
+    <div class="tab"><span class="on"><i></i>Home</span><span><i></i>Attendance</span><span><i></i>Leave</span><span><i></i>Payslips</span></div>
+  </div>
+  <div class="card" style="position:absolute;left:330px;top:560px;padding:10px 14px;border-radius:14px;display:flex;align-items:center;gap:10px;background:rgba(13,16,36,.9)"><div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#5B86FF,#1E4FD8);display:flex;align-items:center;justify-content:center;font-size:11px">✓</div><div><div style="font-size:11px;font-weight:700">Checked in · 09:52</div><div style="font-size:8px;color:var(--dim)">Selfie + GPS verified</div></div></div>
+  <div style="position:absolute;left:62px;top:690px;right:62px">
+    <div class="lab"><i></i>Introducing</div>
+    <div style="font-weight:800;font-size:76px;line-height:.95;letter-spacing:-.045em;margin-top:16px">Attendance<br>&amp; <span class="bt">payroll.</span></div>
+    <div style="margin-top:14px;font-size:10px;font-weight:600;letter-spacing:.34em;color:var(--blue)">CHECK IN. &nbsp;•&nbsp; APPROVE. &nbsp;•&nbsp; GET PAID.</div>
+    <div class="lead" style="font-size:13.5px;max-width:540px;margin-top:16px">A private, branded app for the Charter Premium team. Staff check in with a selfie and GPS, managers approve leave, and payroll runs itself, on phone and PC.</div>
+  </div>
+  <div style="position:absolute;left:62px;right:62px;bottom:40px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-top:14px">
+    <div><div style="font-size:22px;font-weight:800">7 <span style="font-size:12px;color:var(--blue)">days</span></div><div class="small" style="letter-spacing:.2em;text-transform:uppercase;font-size:7.5px">Web app live</div></div>
+    <div><div style="font-size:22px;font-weight:800">14 <span style="font-size:12px;color:var(--blue)">days</span></div><div class="small" style="letter-spacing:.2em;text-transform:uppercase;font-size:7.5px">Full version 1</div></div>
+    <div><div style="font-size:22px;font-weight:800">3–5 <span style="font-size:12px;color:var(--blue)">weeks</span></div><div class="small" style="letter-spacing:.2em;text-transform:uppercase;font-size:7.5px">In both stores</div></div>
+    <div style="text-align:right"><div style="font-size:22px;font-weight:800">Mumbai</div><div class="small" style="letter-spacing:.2em;text-transform:uppercase;font-size:7.5px">Proposal · Dec 2026</div></div>
+  </div>
+</section>
+
+<!-- 02 OVERVIEW -->
+<section class="page">
+  <div class="glow" style="width:420px;height:420px;right:-160px;top:-160px;background:rgba(30,79,216,.3)"></div>
+  <div class="onum">02</div>
+  <div class="lab"><i></i>01 <b>—</b> Overview</div>
+  <h1>Our own app, built<br>around <em>how we work.</em></h1>
+  <div class="lead">Instead of renting a generic tool, Charter Premium gets its own attendance and payroll app, with our logo, our rules and our data, on Android, iPhone and PC.</div>
+  <div style="display:flex;gap:14px;margin-top:22px">
+    <div class="card" style="flex:1;padding:16px 18px"><div style="font-size:30px;font-weight:800;letter-spacing:-.03em">7 <span class="bt">days</span></div><div class="small" style="font-size:10.5px;margin-top:4px">to a working web app staff can start using</div></div>
+    <div class="card" style="flex:1;padding:16px 18px"><div style="font-size:30px;font-weight:800;letter-spacing:-.03em">14 <span class="bt">days</span></div><div class="small" style="font-size:10.5px;margin-top:4px">for the complete first version, including payroll</div></div>
+    <div class="card" style="flex:1;padding:16px 18px"><div style="font-size:30px;font-weight:800;letter-spacing:-.03em">3–5 <span class="bt">weeks</span></div><div class="small" style="font-size:10.5px;margin-top:4px">to be live on Google Play and the App Store</div></div>
+  </div>
+  <h3>Why build our own</h3>
+  <ul class="bul">
+    <li><strong>Ours to keep.</strong> The code, the data and the app accounts are in the company's name, not a vendor's.</li>
+    <li><strong>Fits our rules.</strong> Shifts, late marks, site visits, leave types and salary rules are set exactly the way we work.</li>
+    <li><strong>On brand.</strong> Staff and visitors see Charter Premium, not someone else's product.</li>
+    <li><strong>Room to grow.</strong> Later the same app can add client visits, property site check-ins or commission tracking.</li>
+  </ul>
+  <h3>How it is built</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="card" style="padding:14px 16px"><div style="font-size:26px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">01</div><div style="font-size:12.5px;font-weight:700;margin-top:2px">One codebase for everything</div><div class="small" style="font-size:10.5px;color:var(--txt)">Expo (React Native) gives an Android app, an iPhone app and the admin website from the same code.</div></div>
+    <div class="card" style="padding:14px 16px"><div style="font-size:26px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">02</div><div style="font-size:12.5px;font-weight:700;margin-top:2px">Secure cloud backend</div><div class="small" style="font-size:10.5px;color:var(--txt)">Google Firebase handles staff login, the database and selfie photos, with weekly backups.</div></div>
+    <div class="card" style="padding:14px 16px"><div style="font-size:26px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">03</div><div style="font-size:12.5px;font-weight:700;margin-top:2px">AI-assisted development</div><div class="small" style="font-size:10.5px;color:var(--txt)">Built with Claude Code, which is why delivery takes days instead of months.</div></div>
+    <div class="card" style="padding:14px 16px"><div style="font-size:26px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">04</div><div style="font-size:12.5px;font-weight:700;margin-top:2px">Two-step launch</div><div class="small" style="font-size:10.5px;color:var(--txt)">First a web app every staff member can open on their phone, then the store apps.</div></div>
+  </div>
+  <div class="note" style="margin-top:18px">For comparison, ready-made tools such as SalaryBox are listed from about <strong>₹2,499 a month</strong> on third-party sites. Those are rented, generic and limited to their features. This proposal delivers our own app, and from year 2 it costs less than <strong>₹1,700 a month</strong> to keep running.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">02</span></div>
+</section>
+
+<!-- 03 FEATURES -->
+<section class="page">
+  <div class="glow" style="width:420px;height:420px;right:-180px;top:-160px;background:rgba(30,79,216,.28)"></div>
+  <div class="onum">03</div>
+  <div class="lab"><i></i>02 <b>—</b> Features</div>
+  <h1>What the <em>app does.</em></h1>
+  <div class="lead">Version 1 is everything staff and managers use daily. Version 2 adds extras once the team is comfortable with version 1.</div>
+  <table>
+    <tr><th style="width:28%">Feature</th><th>What it does</th><th class="r" style="width:14%">Phase</th></tr>
+    <tr><td>Staff login</td><td>Each employee logs in with phone or email. Admins add and remove staff.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>Selfie check-in and out</td><td>A photo and the time are recorded at every punch-in and punch-out.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>GPS geofence</td><td>Check-in only works inside the office or an approved site, for example within 100 m.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>Shifts and late marks</td><td>Shift times and a grace period, with automatic late, half-day and absent marks.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>Leave management</td><td>Apply, approve or reject on phone or PC. Leave balances update automatically.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>Admin dashboard</td><td>Who is in, late, on leave or missing, with a weekly chart and the full register.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>Monthly salary sheet</td><td>Paid days, overtime, late deductions and advances, with Excel export.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>Branded payslips</td><td>PDF payslips with our logo that staff view in the app.</td><td class="r"><span class="pill v1">Version 1</span></td></tr>
+    <tr><td>Reminders</td><td>A notification when someone forgets to check in or out.</td><td class="r"><span class="pill v2">Version 2</span></td></tr>
+    <tr><td>PF, ESI, PT and TDS</td><td>Statutory deductions, set up with our CA.</td><td class="r"><span class="pill v2">Version 2</span></td></tr>
+    <tr><td>Face match</td><td>Checks that the selfie matches the employee's photo.</td><td class="r"><span class="pill v2">Version 2</span></td></tr>
+    <tr><td>Kiosk or biometric link</td><td>A reception tablet for check-in, or a link to a fingerprint device.</td><td class="r"><span class="pill v2">Version 2</span></td></tr>
+    <tr><td>Field tracking</td><td>Location during the day for field staff, with their consent.</td><td class="r"><span class="pill v2">Version 2</span></td></tr>
+  </table>
+  <div class="note" style="margin-top:20px"><strong>Privacy built in:</strong> a consent screen, location recorded only at check-in and check-out in version 1, selfies auto-deleted after 90 days, and a privacy policy on charterpremium.in. This is in line with India's DPDP Act and app store rules.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">03</span></div>
+</section>
+
+<!-- 04 SCREENS COMPUTER -->
+<section class="page">
+  <div class="glow" style="width:460px;height:460px;left:160px;top:200px;background:rgba(30,79,216,.25)"></div>
+  <div class="onum">04</div>
+  <div class="lab"><i></i>03 <b>—</b> Screens</div>
+  <h1>On the <em>computer.</em></h1>
+  <div class="mock" style="margin-top:20px;height:372px">
+    <div class="side"><div class="nm">CHARTER<br>PREMIUM</div><div style="font-size:7px;margin:2px 0 12px">Attendance &amp; Payroll</div>
+      <div class="it on">● Dashboard</div><div class="it">Live attendance</div><div class="it">Employees</div><div class="it">Leave requests</div><div class="it">Payroll</div><div class="it">Office locations</div><div class="it">Reports</div><div class="it">Settings</div></div>
+    <div class="main">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:15px;font-weight:800;letter-spacing:-.02em">Good morning, <span class="bt">Admin</span></div><div style="font-size:7.5px;color:var(--dim)">Thursday, 10 December · Mumbai HQ shift 10:00 – 19:00</div></div><div><span class="btn bo">Export Excel</span> <span class="btn bb">Run December payroll</span></div></div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px">
+        <div class="k"><div class="l">Present today</div><div class="v">42<span style="font-size:9px;color:var(--dim)"> / 50</span></div><div class="s" style="color:#6fe3a8">84% on time</div></div>
+        <div class="k"><div class="l">Late arrivals</div><div class="v">4</div><div class="s" style="color:#ffc46b">after 10:15</div></div>
+        <div class="k"><div class="l">On leave</div><div class="v">3</div><div class="s" style="color:#b7a8ff">all approved</div></div>
+        <div class="k"><div class="l">Not checked in</div><div class="v">1</div><div class="s" style="color:#ff8a8a">reminder sent</div></div>
+        <div class="k" style="background:linear-gradient(135deg,rgba(30,79,216,.5),rgba(91,134,255,.15));border-color:rgba(91,134,255,.5)"><div class="l">December payroll</div><div class="v">₹18.4L</div><div class="s" style="color:#9db8ff">est. as of today</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <div class="k" style="flex:1.6;padding:8px"><div style="display:flex;justify-content:space-between;font-size:8.5px;font-weight:700">Today's check-ins<span style="font-weight:500;font-size:7px;color:var(--dim)">Selfie + GPS verified</span></div>
+          <table class="mt"><tr><th>Employee</th><th>In</th><th>Location</th><th>Status</th></tr>
+            <tr><td><span class="av">AM</span>Aarav Mehta</td><td>09:52</td><td>● Mumbai HQ</td><td><span class="st ok">On time</span></td></tr>
+            <tr><td><span class="av">PS</span>Priya Shah</td><td>09:58</td><td>● Site visit, Worli</td><td><span class="st ok">On time</span></td></tr>
+            <tr><td><span class="av">RK</span>Rohan Kapoor</td><td>10:24</td><td>● Mumbai HQ</td><td><span class="st late">Late 24 min</span></td></tr>
+            <tr><td><span class="av">NI</span>Neha Iyer</td><td>09:45</td><td>● Mumbai HQ</td><td><span class="st ok">On time</span></td></tr>
+            <tr><td><span class="av">VD</span>Vikram Desai</td><td>—</td><td>—</td><td><span class="st lv">Casual leave</span></td></tr>
+            <tr><td><span class="av">SJ</span>Sana Joshi</td><td>—</td><td>—</td><td><span class="st out">Not in</span></td></tr></table></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+          <div class="k" style="padding:8px"><div style="font-size:8.5px;font-weight:700">Attendance this week</div>
+            <div style="display:flex;align-items:flex-end;gap:7px;height:62px;margin-top:6px">
+              <div style="flex:1;height:82%;border-radius:4px;background:linear-gradient(180deg,#7aa0ff,#1E4FD8)"></div><div style="flex:1;height:90%;border-radius:4px;background:linear-gradient(180deg,#7aa0ff,#1E4FD8)"></div><div style="flex:1;height:84%;border-radius:4px;background:linear-gradient(180deg,#7aa0ff,#1E4FD8)"></div><div style="flex:1;height:80%;border-radius:4px;background:linear-gradient(180deg,#7aa0ff,#1E4FD8)"></div><div style="flex:1;height:6%;border-radius:4px;background:rgba(255,255,255,.08)"></div><div style="flex:1;height:6%;border-radius:4px;background:rgba(255,255,255,.08)"></div></div>
+            <div style="display:flex;justify-content:space-around;font-size:6.5px;color:var(--dim);margin-top:3px"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div></div>
+          <div class="k" style="padding:8px;flex:1"><div style="font-size:8.5px;font-weight:700">Leave requests <span style="float:right;font-size:7px;color:var(--dim);font-weight:500">3 pending</span></div>
+            <div style="font-size:7.5px;margin-top:6px;line-height:1.9">
+              <div style="display:flex;justify-content:space-between"><span>Rohan Kapoor · Sick 12–13 Dec</span><span class="btn bb" style="padding:2px 7px;font-size:6.5px">Approve</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Priya Shah · Casual 24 Dec</span><span class="btn bb" style="padding:2px 7px;font-size:6.5px">Approve</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Neha Iyer · Paid 29–31 Dec</span><span class="btn bb" style="padding:2px 7px;font-size:6.5px">Approve</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--txt);margin-top:8px"><strong style="color:#fff">Admin dashboard:</strong> today's numbers, selfie and GPS-verified check-ins, the weekly trend and one-click leave approvals.</div>
+  <div class="mock" style="margin-top:18px;height:316px">
+    <div class="side"><div class="nm">CHARTER<br>PREMIUM</div><div style="font-size:7px;margin:2px 0 12px">My workspace</div>
+      <div class="it on">● My attendance</div><div class="it">Apply leave</div><div class="it">Payslips</div><div class="it">Holidays</div><div class="it">Profile</div></div>
+    <div class="main">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:15px;font-weight:800;letter-spacing:-.02em">My <span class="bt">attendance</span></div><div style="font-size:7.5px;color:var(--dim)">Aarav Mehta · Sales advisor · Mumbai HQ</div></div><span class="btn bb">Apply for leave</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <div class="k" style="flex:1.5;padding:9px"><div style="display:flex;justify-content:space-between;font-size:8.5px;font-weight:700">December 2026<span><span class="st ok">Present</span> <span class="st late">Late</span> <span class="st lv">Leave</span></span></div>
+          <div id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:7px;font-size:7px;text-align:center"></div>
+          <div style="display:flex;gap:6px;margin-top:8px"><div class="k" style="flex:1;text-align:center;padding:5px"><div style="font-size:13px;font-weight:700">7</div><div class="l">Present</div></div><div class="k" style="flex:1;text-align:center;padding:5px"><div style="font-size:13px;font-weight:700;color:#ffc46b">1</div><div class="l">Late</div></div><div class="k" style="flex:1;text-align:center;padding:5px"><div style="font-size:13px;font-weight:700;color:#b7a8ff">1</div><div class="l">Leave</div></div><div class="k" style="flex:1;text-align:center;padding:5px"><div style="font-size:13px;font-weight:700">62h</div><div class="l">Hours worked</div></div></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+          <div class="k" style="padding:9px;font-size:7.5px;line-height:1.9"><div style="font-size:8.5px;font-weight:700">November payslip <span style="float:right;font-weight:500;color:var(--dim);font-size:7px">Paid 1 Dec</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--dim)">Basic + allowances</span><span>₹48,000</span></div><div style="display:flex;justify-content:space-between"><span style="color:var(--dim)">Overtime (6 h)</span><span>₹1,800</span></div><div style="display:flex;justify-content:space-between"><span style="color:var(--dim)">PF deduction</span><span style="color:#ff8a8a">− ₹1,800</span></div><div style="display:flex;justify-content:space-between"><span style="color:var(--dim)">Late marks (2)</span><span style="color:#ff8a8a">− ₹400</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.08);margin-top:3px;padding-top:3px"><span>Net pay</span><span class="bt" style="font-size:16px;font-weight:800">₹47,600</span></div><span class="btn bb" style="font-size:6.5px;padding:3px 8px">Download PDF</span></div>
+          <div class="k" style="padding:9px;font-size:7.5px;line-height:1.9"><div style="font-size:8.5px;font-weight:700">Leave balance</div><div style="display:flex;justify-content:space-between"><span style="color:var(--dim)">Casual</span><b>4 of 8</b></div><div style="display:flex;justify-content:space-between"><span style="color:var(--dim)">Sick</span><b>2 of 6</b></div><div style="display:flex;justify-content:space-between"><span style="color:var(--dim)">Paid</span><b>10 of 12</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--txt);margin-top:8px"><strong style="color:#fff">Employee portal:</strong> monthly attendance calendar, latest payslip and leave balance. Sample names and figures.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">04</span></div>
+</section>
+
+<!-- 05 SCREENS PHONE -->
+<section class="page">
+  <div class="glow" style="width:520px;height:520px;left:140px;top:260px;background:rgba(30,79,216,.3)"></div>
+  <svg class="orbit" style="left:0;top:0" width="794" height="1123"><ellipse cx="397" cy="560" rx="360" ry="130" transform="rotate(-14 397 560)" fill="none" stroke="rgba(91,134,255,.2)"/></svg>
+  <div class="onum">05</div>
+  <div class="lab"><i></i>03 <b>—</b> Screens</div>
+  <h1>On the <em>phone.</em></h1>
+  <div style="display:flex;justify-content:center;gap:40px;margin-top:34px">
+    <div>
+      <div class="phone">
+        <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--dim)"><span style="font-weight:700;color:#fff;letter-spacing:.1em">CP</span><span>Thu, 10 Dec</span></div>
+        <div style="margin-top:14px;font-size:9px;color:var(--blue);font-weight:600;letter-spacing:.2em">HELLO,</div><div style="font-size:20px;font-weight:800;letter-spacing:-.02em">Aarav</div><div style="font-size:8px;color:var(--dim)">Shift 10:00 – 19:00 · Mumbai HQ</div>
+        <div style="margin:22px auto 0;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7aa0ff,#1E4FD8 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(91,134,255,.1),0 0 60px rgba(91,134,255,.55)"><div style="font-size:15px;font-weight:800;letter-spacing:.06em">PUNCH IN</div><div style="font-size:8px;opacity:.8">tap to take selfie</div></div>
+        <div style="display:flex;gap:7px;margin-top:20px"><div class="k" style="flex:1"><div style="color:#6fe3a8;font-size:8px;font-weight:600">● Inside office</div><div class="l">32 m from Mumbai HQ</div></div><div class="k" style="flex:1"><div style="font-size:8px;font-weight:600">Selfie</div><div class="l">Face check ready</div></div></div>
+        <div style="display:flex;gap:7px;margin-top:7px"><div class="k" style="flex:1;text-align:center"><div style="font-size:15px;font-weight:700">19</div><div class="l">Present</div></div><div class="k" style="flex:1;text-align:center"><div style="font-size:15px;font-weight:700;color:#ffc46b">2</div><div class="l">Late</div></div><div class="k" style="flex:1;text-align:center"><div style="font-size:15px;font-weight:700;color:#9db8ff">6</div><div class="l">Leave left</div></div></div>
+        <div class="k" style="margin-top:7px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:8.5px;font-weight:600">Apply for leave</div><div class="l">Casual, sick or paid</div></div><span class="st ok">New</span></div>
+        <div class="tab"><span class="on"><i></i>Home</span><span><i></i>Attendance</span><span><i></i>Leave</span><span><i></i>Payslips</span></div>
+      </div>
+      <div style="width:246px;font-size:10.5px;color:var(--txt);margin-top:14px;line-height:1.55"><strong style="color:#fff">Employee:</strong> one Punch In button. The app confirms the person is inside the office area, then takes the selfie.</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--dim)"><span style="font-weight:700;color:#fff;letter-spacing:.1em">CP</span><span class="st" style="border:1px solid var(--blue);color:var(--blue)">Admin</span></div>
+        <div style="margin-top:14px;font-size:9px;color:var(--blue);font-weight:600;letter-spacing:.2em">TODAY</div><div style="font-size:20px;font-weight:800;letter-spacing:-.02em">At a glance</div><div style="font-size:8px;color:var(--dim)">Thursday, 10 December</div>
+        <div style="display:flex;gap:7px;margin-top:16px"><div class="k" style="flex:1;text-align:center"><div style="font-size:18px;font-weight:700;color:#6fe3a8">42</div><div class="l">Present</div></div><div class="k" style="flex:1;text-align:center"><div style="font-size:18px;font-weight:700;color:#ffc46b">4</div><div class="l">Late</div></div><div class="k" style="flex:1;text-align:center"><div style="font-size:18px;font-weight:700;color:#ff8a8a">1</div><div class="l">Not in</div></div></div>
+        <div class="k" style="margin-top:8px;font-size:8px"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:8.5px">Pending approvals<span class="st" style="background:rgba(91,134,255,.2);color:#9db8ff">3</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><div><div style="font-weight:600">Rohan Kapoor</div><div class="l">Sick leave · 12–13 Dec</div></div><span><span class="btn bb" style="padding:3px 7px">✓</span> <span class="btn bo" style="padding:3px 7px">✕</span></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><div><div style="font-weight:600">Priya Shah</div><div class="l">Casual leave · 24 Dec</div></div><span><span class="btn bb" style="padding:3px 7px">✓</span> <span class="btn bo" style="padding:3px 7px">✕</span></span></div></div>
+        <div class="k" style="margin-top:8px;font-size:8px"><div style="font-weight:700;font-size:8.5px">Latest check-ins</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><div><span class="av">RK</span><b>Rohan Kapoor</b><div class="l" style="margin-left:24px">10:24 · Mumbai HQ</div></div><span class="st late">Late</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><div><span class="av">PS</span><b>Priya Shah</b><div class="l" style="margin-left:24px">09:58 · Worli site</div></div><span class="st ok">On time</span></div></div>
+        <div class="tab"><span class="on"><i></i>Today</span><span><i></i>Staff</span><span><i></i>Approvals</span><span><i></i>Payroll</span></div>
+      </div>
+      <div style="width:246px;font-size:10.5px;color:var(--txt);margin-top:14px;line-height:1.55"><strong style="color:#fff">Admin:</strong> today at a glance, one-tap approvals and the latest check-ins.</div>
+    </div>
+  </div>
+  <div class="small" style="text-align:center;margin-top:26px">Design examples for illustration. Sample names and figures.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">05</span></div>
+</section>
+
+<!-- 06 ACCESS -->
+<section class="page">
+  <div class="glow" style="width:420px;height:420px;right:-170px;top:-170px;background:rgba(30,79,216,.3)"></div>
+  <div class="onum">06</div>
+  <div class="lab"><i></i>04 <b>—</b> Access</div>
+  <h1>How staff <em>install it.</em></h1>
+  <div class="lead">Android phones can install an APK file directly. <strong>iPhones cannot install APK files</strong>, so iPhone users get the app through Apple or use the web app.</div>
+  <table style="margin-top:18px">
+    <tr><th style="width:24%">Method</th><th>How it works</th><th style="width:22%">Used for</th></tr>
+    <tr><td>Web app<div style="font-weight:400;color:var(--dim);font-size:10px">all phones and PCs</div></td><td>Open a link and tap "Add to Home Screen". Camera and GPS work in the browser. No store needed.</td><td>Launch week</td></tr>
+    <tr><td>Android APK</td><td>Install the file directly. This works in India today. Google is rolling out developer verification globally from 2027, so the app is registered to Charter Premium.</td><td>Testing before Play approval</td></tr>
+    <tr><td>Google Play</td><td>A normal store listing. A company account (with a free D-U-N-S number) avoids the 14-day, 12-tester closed test that new personal accounts must run.</td><td>Main Android channel</td></tr>
+    <tr><td>iPhone: TestFlight</td><td>Apple's beta app. Invite up to 10,000 testers by link, and each build lasts 90 days.</td><td>Testing on iPhones</td></tr>
+    <tr><td>iPhone: Unlisted App Store link</td><td>On the App Store but hidden from search. Only people with our link can find it, and login blocks outsiders.</td><td>Main iPhone channel</td></tr>
+  </table>
+  <div style="display:flex;gap:10px;margin-top:24px">
+    <div class="card" style="flex:1;padding:14px"><div class="lab" style="font-size:8px"><i></i>Week 1</div><div style="font-size:12px;font-weight:700;margin-top:6px">Everyone on the web app</div></div>
+    <div class="card" style="flex:1;padding:14px"><div class="lab" style="font-size:8px"><i></i>Weeks 2–3</div><div style="font-size:12px;font-weight:700;margin-top:6px">APK + TestFlight testing</div></div>
+    <div class="card" style="flex:1;padding:14px;background:linear-gradient(135deg,rgba(30,79,216,.45),rgba(91,134,255,.12))"><div class="lab" style="font-size:8px;color:#fff"><i style="background:#fff"></i>Weeks 3–5</div><div style="font-size:12px;font-weight:700;margin-top:6px">Live on Play + private App Store link</div></div>
+  </div>
+  <div class="note" style="margin-top:14px"><strong>Rollout:</strong> In week 1 everyone uses the web app. In weeks 2–3, Android staff test the APK and iPhone staff use TestFlight. By weeks 3–5 the app is on Google Play and on a private App Store link. The D-U-N-S application starts on day 1, because it can take up to about 30 days.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">06</span></div>
+</section>
+
+<!-- 07 TIMELINE -->
+<section class="page">
+  <div class="glow" style="width:420px;height:420px;right:-170px;top:-170px;background:rgba(30,79,216,.3)"></div>
+  <div class="onum">07</div>
+  <div class="lab"><i></i>05 <b>—</b> Timeline</div>
+  <h1>From idea<br>to <em>app.</em></h1>
+  <div class="lead">These are working days of AI-assisted development, with testing on real phones every day.</div>
+  <div style="position:relative;margin-top:24px;padding-left:34px">
+    <div style="position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#5B86FF,rgba(91,134,255,.1))"></div>
+    <div id="tl"></div>
+  </div>
+  <div class="small" style="margin-top:14px">Things that can extend the timeline: changes to salary rules, D-U-N-S or store approval delays, and new feature requests during the build. Statutory payroll is checked with our CA before go-live.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">07</span></div>
+</section>
+
+<!-- 08 TECHNOLOGY -->
+<section class="page">
+  <div class="glow" style="width:420px;height:420px;right:-170px;top:-170px;background:rgba(30,79,216,.3)"></div>
+  <div class="onum">08</div>
+  <div class="lab"><i></i>06 <b>—</b> Technology</div>
+  <h1>What runs the app<br>and <em>what it costs.</em></h1>
+  <div class="lead">These are the services behind the app and their approximate costs. <strong>All of them are included in the price on the next page</strong>, so there are no separate bills to track.</div>
+  <table>
+    <tr><th style="width:22%">Service</th><th>Role</th><th class="r" style="width:18%">Approx. cost, year 1</th><th class="r" style="width:20%">Approx. cost, yearly after</th></tr>
+    <tr><td>Firebase <span style="font-weight:400;color:var(--dim)">(Google)</span></td><td>Staff login, database, selfie photo storage</td><td class="r">₹0 – ₹2,000</td><td class="r">₹0 – ₹2,000</td></tr>
+    <tr><td>Apple Developer</td><td>iPhone app on the App Store and TestFlight</td><td class="r">₹8,700</td><td class="r">₹8,700</td></tr>
+    <tr><td>Google Play</td><td>Android app on the Play Store</td><td class="r">₹2,200</td><td class="r">₹0</td></tr>
+    <tr><td>Expo</td><td>Builds the apps and hosts the admin website</td><td class="r">₹0</td><td class="r">₹0</td></tr>
+    <tr><td>GitHub</td><td>Secure code storage with full history</td><td class="r">₹0</td><td class="r">₹0</td></tr>
+    <tr><td>Maps and GPS</td><td>Office geofence and check-in location</td><td class="r">₹0</td><td class="r">₹0</td></tr>
+    <tr><td>Weekly backups</td><td>Copy of attendance and salary data, kept safe</td><td class="r">₹0 – ₹500</td><td class="r">₹0 – ₹500</td></tr>
+    <tr><td>Development and setup</td><td>Design, building, testing, store publishing, training</td><td class="r"><span class="pill v1">included</span></td><td class="r">—</td></tr>
+    <tr><td>Updates and support</td><td>Bug fixes, new phone versions, store rule changes, monitoring</td><td class="r"><span class="pill v1">included</span></td><td class="r"><span class="pill v1">included</span></td></tr>
+  </table>
+  <h3>Why Firebase stays almost free for us</h3>
+  <div class="card" style="padding:16px 20px;font-size:12px;line-height:1.65;color:var(--txt)">Firebase's free allowance covers 20,000 database writes and 50,000 reads a day, plus 5 GB of photo storage. Even with 100 staff, check-ins use only a few hundred writes a day. Selfies older than 90 days are deleted automatically, which keeps storage well under 5 GB. Costs only start if usage grows far beyond this, and a budget alert warns us first.</div>
+  <div class="small" style="margin-top:12px">Dollar prices converted at about ₹88 = $1. Small amounts may vary with GST and bank fees. Store and app accounts are registered in Charter Premium's name.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">08</span></div>
+</section>
+
+<!-- 09 PRICING -->
+<section class="page">
+  <div class="glow" style="width:500px;height:500px;left:-150px;top:60px;background:rgba(30,79,216,.3)"></div>
+  <div class="onum">09</div>
+  <div class="lab"><i></i>07 <b>—</b> Investment</div>
+  <h1><em>Pricing.</em></h1>
+  <div style="display:flex;gap:16px;margin-top:22px">
+    <div class="card" style="flex:1;padding:22px 22px;background:linear-gradient(150deg,rgba(30,79,216,.55),rgba(17,22,52,.9) 70%);border-color:rgba(91,134,255,.6);box-shadow:0 0 50px rgba(91,134,255,.25)">
+      <span class="pill" style="position:absolute;right:16px;top:-10px;background:linear-gradient(90deg,#1E4FD8,#5B86FF);color:#fff">Year 1</span>
+      <div style="font-size:9.5px;font-weight:600;letter-spacing:.28em;color:#9db8ff">FIRST YEAR, ALL INCLUSIVE</div>
+      <div style="font-size:40px;font-weight:800;letter-spacing:-.04em;margin-top:6px">₹50,000</div>
+      <div class="small" style="color:rgba(255,255,255,.65)">one-time, for the first 12 months</div>
+      <ul class="bul" style="margin-top:14px;font-size:11px"><li>Android app, iPhone app and admin website</li><li>Design in the Charter Premium style</li><li>All app store and cloud subscriptions for 12 months</li><li>Setup, staff onboarding and training</li><li>Updates and support for the full year</li></ul>
+    </div>
+    <div class="card" style="flex:1;padding:22px 22px">
+      <div style="font-size:9.5px;font-weight:600;letter-spacing:.28em;color:var(--blue)">YEARLY RENEWAL</div>
+      <div style="font-size:40px;font-weight:800;letter-spacing:-.04em;margin-top:6px">₹15k – ₹20k</div>
+      <div class="small">per year from year 2 (₹15,000 to ₹20,000 max)</div>
+      <ul class="bul" style="margin-top:14px;font-size:11px"><li>All subscriptions renewed (Apple, cloud, backups)</li><li>Updates for new iOS and Android versions</li><li>Store compliance, so the app stays live</li><li>Bug fixes, backups and support</li><li>Small changes such as new staff, offices or rules</li></ul>
+    </div>
+  </div>
+  <h3>Cost per employee</h3>
+  <div class="lead" style="margin-top:0;font-size:12px">What the app costs per employee, by team size:</div>
+  <table>
+    <tr><th>Team size</th><th class="r">Year 1, per employee per month</th><th class="r">From year 2, per employee per month</th><th class="r">Year 1, per employee per day</th></tr>
+    <tr><td>10 staff</td><td class="r">₹417</td><td class="r">₹125 – ₹167</td><td class="r">₹14 a day</td></tr>
+    <tr style="background:rgba(91,134,255,.08)"><td>20 staff</td><td class="r">₹208</td><td class="r">₹63 – ₹83</td><td class="r">₹7 a day</td></tr>
+    <tr><td>30 staff</td><td class="r">₹139</td><td class="r">₹42 – ₹56</td><td class="r">₹5 a day</td></tr>
+    <tr><td>50 staff</td><td class="r">₹83</td><td class="r">₹25 – ₹33</td><td class="r">₹3 a day</td></tr>
+    <tr><td>100 staff</td><td class="r">₹42</td><td class="r">₹12 – ₹17</td><td class="r">₹1 a day</td></tr>
+  </table>
+  <div class="note" style="margin-top:16px">With <strong>20 employees</strong>, year 1 works out to about <strong>₹208 per employee per month</strong>, under ₹7 per employee per day. From year 2 it falls to <strong>₹63–₹83 per employee per month</strong>. The more people we add, the lower the cost per person, because the price does not go up with each new employee.</div>
+  <div class="small" style="margin-top:10px">Per employee = price ÷ number of employees ÷ 12 months. Prices exclude GST, if applicable. Large new modules (for example a CRM or commission tracking) are quoted separately.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">09</span></div>
+</section>
+
+<!-- 10 MAINTENANCE -->
+<section class="page">
+  <div class="glow" style="width:420px;height:420px;right:-170px;top:-170px;background:rgba(30,79,216,.3)"></div>
+  <div class="onum">10</div>
+  <div class="lab"><i></i>08 <b>—</b> Maintenance</div>
+  <h1>Why a yearly<br>renewal is <em>needed.</em></h1>
+  <div class="lead">An app is not a one-time purchase like furniture. It runs on live servers and lives inside Apple and Google's systems, which change every year.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+    <div class="card" style="padding:16px 18px"><div style="font-size:22px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">01</div><div style="font-size:12.5px;font-weight:700">Servers never switch off</div><div class="small" style="font-size:10.5px;color:var(--txt);margin-top:4px">The database, selfie storage and daily backups run 24 hours a day and are billed monthly. Without them the app stops.</div></div>
+    <div class="card" style="padding:16px 18px"><div style="font-size:22px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">02</div><div style="font-size:12.5px;font-weight:700">Apple and Google change the rules</div><div class="small" style="font-size:10.5px;color:var(--txt);margin-top:4px">New iOS and Android versions come every year, and the stores require updates. Apps that aren't updated can be hidden or removed.</div></div>
+    <div class="card" style="padding:16px 18px"><div style="font-size:22px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">03</div><div style="font-size:12.5px;font-weight:700">Salary data must be safe</div><div class="small" style="font-size:10.5px;color:var(--txt);margin-top:4px">Security updates, backup checks and restore tests protect staff and payroll records.</div></div>
+    <div class="card" style="padding:16px 18px"><div style="font-size:22px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--blue)">04</div><div style="font-size:12.5px;font-weight:700">The business keeps changing</div><div class="small" style="font-size:10.5px;color:var(--txt);margin-top:4px">New staff, new offices, new leave rules, and PF and tax changes. The renewal keeps the app matched to how we work.</div></div>
+  </div>
+  <h3>Without renewal</h3>
+  <div class="lead" style="margin-top:0;font-size:12px">Subscriptions lapse, the app can stop working or disappear from the stores, and each fix is charged separately, often at a higher cost.</div>
+  <div class="card" style="margin-top:20px;padding:20px 22px;background:linear-gradient(135deg,rgba(30,79,216,.5),rgba(17,22,52,.95) 75%);border-color:rgba(91,134,255,.55)">
+    <div class="lab" style="color:#fff"><i style="background:#fff"></i>Next steps</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px;font-size:11.5px;line-height:1.5">
+      <div style="display:flex;gap:10px"><b style="color:#9db8ff">01</b>Approve the ₹50,000 first-year package.</div>
+      <div style="display:flex;gap:10px"><b style="color:#9db8ff">02</b>Share staff count, shift timings, leave types and salary rules.</div>
+      <div style="display:flex;gap:10px"><b style="color:#9db8ff">03</b>Apply for the free D-U-N-S number for Charter Premium Pvt Ltd.</div>
+      <div style="display:flex;gap:10px"><b style="color:#9db8ff">04</b>Create the Google Play and Apple accounts in the company's name.</div>
+    </div>
+  </div>
+  <div class="small" style="margin-top:18px;font-size:8px">Sources, checked December 2026: firebase.google.com/pricing · expo.dev/pricing · docs.github.com (GitHub plans) · developer.apple.com/support/enrollment · developer.apple.com/testflight · developer.apple.com/support/unlisted-app-distribution · support.google.com/googleplay/android-developer/answer/14151465 · support.google.com/android-developer-console/answer/16561738 · SalaryBox listing on slashdot.org.</div>
+  <div class="foot"><span>Charter Premium · Attendance &amp; Payroll</span><span class="n">10</span></div>
+</section>
+
+<script>
+// calendar
+(()=>{const c=document.getElementById('cal');const h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];c.innerHTML=h.map(d=>`<div style="color:#5B86FF;font-weight:600">${d}</div>`).join('');
+ const st={1:'ok',2:'ok',3:'late',4:'ok',5:'ok',8:'ok',9:'lv',10:'today'};
+ for(let d=1;d<=31;d++){const s=st[d];let bg='rgba(255,255,255,.025)',col='rgba(255,255,255,.35)',bd='transparent';
+  if(s==='ok'){bg='rgba(80,220,150,.14)';col='#cfeedd'}if(s==='late'){bg='rgba(255,190,90,.16)';col='#ffd79a'}if(s==='lv'){bg='rgba(160,140,255,.18)';col='#d3caff'}if(s==='today'){bg='rgba(91,134,255,.2)';col='#fff';bd='#5B86FF'}
+  c.innerHTML+=`<div style="padding:4px 0;border-radius:5px;background:${bg};color:${col};border:1px solid ${bd}">${d}</div>`;}})();
+// timeline
+(()=>{const T=[['Day 1','Accounts and setup. Apply for the D-U-N-S number. Confirm shift, leave and salary rules.'],['Day 2','Staff login, employee list, office locations and geofence.'],['Day 3','Selfie and GPS check-in and out. Late, half-day and absent rules.'],['Day 4','Leave requests, approvals and balances.'],['Day 5','Admin dashboard and attendance register.'],['Day 6','Reports, Excel export and brand polish.'],['Day 7','<strong>Web app live for 3–5 staff to test.</strong>',1],['Day 8–10','Salary sheet, overtime, advances and PDF payslips.'],['Day 11–12','All staff onboarded. Reminders. Android and iPhone test builds.'],['Day 13–14','Privacy policy and store listings, then submit to Google Play and Apple.'],['Week 3–5','Store reviews and approvals. <strong>Live in both stores.</strong>',1]];
+ document.getElementById('tl').innerHTML=T.map(([d,t,hi])=>`<div style="position:relative;display:flex;gap:16px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;line-height:1.55;color:rgba(255,255,255,.72)"><span style="position:absolute;left:-30px;top:13px;width:${hi?14:10}px;height:${hi?14:10}px;margin-left:${hi?-2:0}px;border-radius:50%;background:${hi?'#5B86FF':'#0A0A0F'};border:2px solid #5B86FF;box-shadow:${hi?'0 0 14px #5B86FF':'none'}"></span><span style="width:84px;flex:none;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#5B86FF;padding-top:2px">${d}</span><span class="txt">${t}</span></div>`).join('');})();
+</script>
+</body></html>
